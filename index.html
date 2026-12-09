@@ -19,7 +19,7 @@
 </header>
 
 <nav class="tabs" id="tabs" aria-label="섹션 바로가기">
-  <a href="#s-budget" class="on">경비</a><a href="#s-plan">일정</a><a href="#s-add">지출 추가</a><a href="#s-calc">환율</a><a href="#s-list">내역</a><a href="#s-map">지도·맛집</a><a href="#s-flight">항공편</a>
+  <a href="#s-budget" class="on">경비</a><a href="#s-plan">일정</a><a href="#s-calc">환율</a><a href="#s-list">내역</a><a href="#s-map">지도·맛집</a><a href="#s-flight">항공편</a><a href="#s-add">지출 추가</a>
 </nav>
 
 <main class="wrap">
@@ -49,27 +49,6 @@
     <div class="sec-h"><h2>일정</h2><p>12월 11일 금요일 ~ 14일 월요일</p></div>
     <div class="days" id="plan"></div>
   </section>
-  <section class="sec" id="s-add">
-    <div class="sec-h"><h2 id="formTitle">지출 추가</h2><p>동이나 원으로 넣으면 자동으로 환산돼요</p></div>
-    <div class="card">
-      <form id="f" autocomplete="off">
-        <div class="row">
-          <div><label for="fDate">날짜</label><input type="date" id="fDate" required></div>
-          <div><label for="fPay">결제수단</label><select id="fPay"></select></div>
-          <div class="full"><label for="fTitle">항목</label><input id="fTitle" placeholder="예: 반쎄오 점심, 빈펄 입장권" required maxlength="60"></div>
-          <div class="full"><label for="fAmt">금액</label>
-            <div class="amt"><input id="fAmt" inputmode="decimal" placeholder="0" required>
-              <div class="seg" id="fCur"><button type="button" data-c="VND" class="on">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
-            <div class="conv" id="fConv"></div></div>
-          <div class="full"><label>카테고리</label><div class="chips" id="fCat"></div></div>
-          <div><label for="fWho">결제한 사람 (선택)</label><input id="fWho" maxlength="20" placeholder="예: 민지"></div>
-          <div><label for="fMemo">메모 (선택)</label><input id="fMemo" maxlength="80"></div>
-          <label class="ck full"><input type="checkbox" id="fEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
-        </div>
-        <button class="btn" type="submit">추가하기</button>
-      </form>
-    </div>
-  </section>
 
   <section class="sec" id="s-calc">
     <div class="sec-h"><h2>환율 계산기</h2><p>동 ↔ 원 바로 계산</p></div>
@@ -95,7 +74,7 @@
     <div class="sec-h"><h2>지도 · 맛집 · 스파</h2><p>쌀국수, 반미, 가정식, 해산물, 스파까지 종류와 지역으로 골라 보기</p></div>
     <div class="card">
       <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div></div>
-      <div class="filt"><span class="fl-l">종류</span><div class="chips" id="mType"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="스파">스파</button><button type="button" data-v="쌀국수">쌀국수</button><button type="button" data-v="반미">반미</button><button type="button" data-v="베트남 가정식">베트남 가정식</button><button type="button" data-v="나트랑 명물">나트랑 명물</button><button type="button" data-v="해산물">해산물</button><button type="button" data-v="루프탑·바">루프탑·바</button><button type="button" data-v="카페·브런치">카페·브런치</button><button type="button" data-v="호텔 뷔페">호텔 뷔페</button></div></div>
+      <div class="filt"><span class="fl-l">종류</span><div class="chips" id="mType"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="ours" class="ours">⭐ 우리 리스트</button><button type="button" data-v="스파">스파</button><button type="button" data-v="쌀국수">쌀국수</button><button type="button" data-v="반미">반미</button><button type="button" data-v="베트남 가정식">베트남 가정식</button><button type="button" data-v="나트랑 명물">나트랑 명물</button><button type="button" data-v="해산물">해산물</button><button type="button" data-v="한식">한식</button><button type="button" data-v="과일·간식">과일·간식</button><button type="button" data-v="루프탑·바">루프탑·바</button><button type="button" data-v="카페·브런치">카페·브런치</button><button type="button" data-v="호텔 뷔페">호텔 뷔페</button></div></div>
       <div class="filt"><span class="fl-l">지역</span><div class="chips" id="mArea"><button type="button" data-v="" class="on">모든 지역</button><button type="button" data-v="시내">시내</button><button type="button" data-v="해변">해변</button><button type="button" data-v="깜란">숙소 근처</button></div></div>
       <div class="map" id="map" role="region" aria-label="나트랑 구글 지도"><div class="mapmsg">지도를 불러오는 중…</div></div>
       <ol class="places" id="places"></ol>
@@ -125,6 +104,27 @@
         </div>
       </div>
       <div class="warnline">일부 승객은 무료 위탁 수하물이 포함되어 있지 않아요. 모든 시간은 현지 시간 기준이에요.</div>
+    </div>
+  </section>
+  <section class="sec" id="s-add">
+    <div class="sec-h"><h2 id="formTitle">지출 추가</h2><p>여기서 넣은 지출은 이 기기에만 저장돼요. 다 같이 보려면 채팅으로 알려 주세요</p></div>
+    <div class="card">
+      <form id="f" autocomplete="off">
+        <div class="row">
+          <div><label for="fDate">날짜</label><input type="date" id="fDate" required></div>
+          <div><label for="fPay">결제수단</label><select id="fPay"></select></div>
+          <div class="full"><label for="fTitle">항목</label><input id="fTitle" placeholder="예: 반쎄오 점심, 빈펄 입장권" required maxlength="60"></div>
+          <div class="full"><label for="fAmt">금액</label>
+            <div class="amt"><input id="fAmt" inputmode="decimal" placeholder="0" required>
+              <div class="seg" id="fCur"><button type="button" data-c="VND" class="on">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
+            <div class="conv" id="fConv"></div></div>
+          <div class="full"><label>카테고리</label><div class="chips" id="fCat"></div></div>
+          <div><label for="fWho">결제한 사람 (선택)</label><input id="fWho" maxlength="20" placeholder="예: 민지"></div>
+          <div><label for="fMemo">메모 (선택)</label><input id="fMemo" maxlength="80"></div>
+          <label class="ck full"><input type="checkbox" id="fEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
+        </div>
+        <button class="btn" type="submit">추가하기</button>
+      </form>
     </div>
   </section>
   <footer class="foot">즐거운 나트랑 여행 되세요</footer>
