@@ -9,6 +9,7 @@ export const SCHEDULE = [
       { time: "06:45", kind: "flight", title: "인천(ICN T1) 출발", note: "비엣젯항공 VJ835 · 기내식 불포함" },
       { time: "09:55", kind: "flight", title: "깜라인 공항(CXR T2) 도착", note: "현지 시간 기준" },
       { time: "", kind: "move", title: "공항 → 숙소 이동", note: "약 12km", expense: "cxr-hotel-1211" },
+      { time: "점심", kind: "plan", title: "점심 · 안토이", note: "시내 03 Ngô Đức Kế, 쌀국수·반쎄오 (숙소에서 차로 약 43분)" },
       { time: "", kind: "stay", title: "멜리아 빈펄 깜란 체크인", note: "깜란 바이자이(롱비치)" },
     ],
   },
