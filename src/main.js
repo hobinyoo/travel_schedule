@@ -2,6 +2,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./style.css";
 import { CATS, PAYS, DEFAULT_SETTINGS, SEED_ITEMS } from "./data.js";
 import { initMap } from "./map.js";
+import { SCHEDULE } from "./schedule.js";
 
 const $=id=>document.getElementById(id);
 const setStatus=(t,w)=>{$("status").textContent=t;$("status").classList.toggle("warn",!!w)};
@@ -55,8 +56,15 @@ const updateDday=()=>{if(!settings.start){ddayEl.hidden=true;return}ddayEl.hidde
   const d=Math.round((s-t)/864e5);
   ddayEl.textContent=d>0?`D-${d}`:t<=e?`여행 ${Math.round((t-s)/864e5)+1}일차`:"여행 끝";};
 
+// 일정
+const KIND_ICON={move:"🚐",flight:"✈️",stay:"🏨",plan:"📝"};
+const renderPlan=()=>{const wk="일월화수목금토",td=today();
+  $("plan").innerHTML=SCHEDULE.map((d,i)=>{const dt=new Date(d.date+"T00:00");
+    return `<article class="card day-card${d.date===td?" today":""}"><header class="dh"><span class="dn">DAY ${i+1}</span><b>${dt.getMonth()+1}.${dt.getDate()} (${wk[dt.getDay()]})</b><span class="dt">${esc(d.title)}</span>${d.date===td?'<span class="tag">오늘</span>':""}</header>
+      <ol class="sch">${d.items.map(it=>{const ex=it.expense&&items.find(x=>x.id===it.expense);
+        return `<li class="k-${esc(it.kind)}"><span class="st">${esc(it.time||"")}</span><span class="si" aria-hidden="true">${KIND_ICON[it.kind]||"•"}</span><span class="sb"><b>${esc(it.title)}</b>${it.note?`<small>${esc(it.note)}</small>`:""}${ex?`<small class="sx">${won(krwOf(ex))}${ex.cur==="VND"?" · "+dong(ex.amt):""}${ex.extra?" · 예산 외":""}</small>`:""}</span></li>`}).join("")}</ol></article>`}).join("")};
 const render=()=>{
-  updateDday();
+  updateDday();renderPlan();
   const inB=items.filter(i=>!i.extra);const spent=inB.reduce((s,it)=>s+krwOf(it),0), rem=settings.budget-spent;
   const used=settings.budget?spent/settings.budget:0;
   $("remain").textContent=(rem<0?"-":"")+won(Math.abs(rem));

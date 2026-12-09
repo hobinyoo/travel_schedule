@@ -1,0 +1,36 @@
+// 일자별 일정. kind: move(이동) | flight(비행) | stay(숙소) | plan(계획)
+// expense: 지출 내역 id와 연결하면 금액이 같이 보여요.
+export const SCHEDULE = [
+  {
+    date: "2026-12-11",
+    title: "출발 · 나트랑 도착",
+    items: [
+      { time: "01:00", kind: "move", title: "집 → 인천공항 밴 (예약)", note: "왕복 밴 예약, 세 가족 분담", expense: "home-airport-1211" },
+      { time: "06:45", kind: "flight", title: "인천(ICN T1) 출발", note: "비엣젯항공 VJ835 · 기내식 불포함" },
+      { time: "09:55", kind: "flight", title: "깜라인 공항(CXR T2) 도착", note: "현지 시간 기준" },
+      { time: "", kind: "move", title: "공항 → 숙소 이동", note: "약 12km", expense: "cxr-hotel-1211" },
+      { time: "", kind: "stay", title: "멜리아 빈펄 깜란 체크인", note: "깜란 바이자이(롱비치)" },
+    ],
+  },
+  {
+    date: "2026-12-12",
+    title: "자유 일정",
+    items: [{ time: "", kind: "plan", title: "아직 정한 일정 없음", note: "정해지면 추가해 주세요" }],
+  },
+  {
+    date: "2026-12-13",
+    title: "렌트 · 귀국 출발",
+    items: [
+      { time: "", kind: "move", title: "렌트 (예약)", note: "3일차 차량 렌트", expense: "rent-1213" },
+      { time: "22:45", kind: "flight", title: "깜라인 공항(CXR T2) 출발", note: "비엣젯항공 VJ834 · 기내식 불포함" },
+    ],
+  },
+  {
+    date: "2026-12-14",
+    title: "인천 도착",
+    items: [
+      { time: "05:35", kind: "flight", title: "인천(ICN T1) 도착", note: "한국 시간 기준" },
+      { time: "06:40", kind: "move", title: "인천공항 → 집 밴 (예약)", note: "왕복 밴 예약 (12/11 지출에 포함)" },
+    ],
+  },
+];
