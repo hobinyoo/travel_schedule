@@ -49,7 +49,7 @@ const setSeg=(el,v)=>el.querySelectorAll("button").forEach(x=>x.classList.toggle
 const showConv=(amtEl,segEl,out)=>{const v=num(amtEl.value);if(!v){out.textContent="";return}
   out.textContent=getSeg(segEl)==="VND"?"≈ "+won(toKrw(v)):"≈ "+dong(toVnd(v))};
 const fmtInput=el=>el.addEventListener("input",()=>{const raw=el.value.replace(/[^\d.]/g,"");if(!raw){el.value="";return}const [a,b]=raw.split(".");el.value=Number(a).toLocaleString("ko-KR")+(b!==undefined?"."+b.slice(0,2):"")});
-["fAmt","eAmt","cV","cK","sBudget"].forEach(i=>fmtInput($(i)));
+["fAmt","eAmt","sBudget"].forEach(i=>fmtInput($(i)));
 $("fAmt").addEventListener("input",()=>showConv($("fAmt"),$("fCur"),$("fConv")));
 $("eAmt").addEventListener("input",()=>showConv($("eAmt"),$("eCur"),$("eConv")));
 seg($("fCur"),()=>{try{localStorage.setItem(LS+"-cur",getSeg($("fCur")))}catch(e){}showConv($("fAmt"),$("fCur"),$("fConv"))});
@@ -58,8 +58,6 @@ try{const c=localStorage.getItem(LS+"-cur");if(c)setSeg($("fCur"),c);const p=loc
 $("fDate").value=today();
 
 // converter
-$("cV").addEventListener("input",()=>{const v=num($("cV").value);$("cK").value=v?Math.round(toKrw(v)).toLocaleString("ko-KR"):""});
-$("cK").addEventListener("input",()=>{const v=num($("cK").value);$("cV").value=v?Math.round(toVnd(v)).toLocaleString("ko-KR"):""});
 
 // render
 // D-day
@@ -93,7 +91,6 @@ const render=()=>{
     if(left>0&&rem>0)$("sAvg").parentElement.querySelector("span").textContent="하루 쓸 돈",$("sAvg").textContent=won(rem/left);
     else $("sAvg").parentElement.querySelector("span").textContent="하루 평균"}
   const exT=items.filter(i=>i.extra).reduce((s,it)=>s+krwOf(it),0);$("exsum").textContent=exT?`예산 외 지출 ${won(exT)}은 위 합계와 남은 예산에 포함하지 않았어요.`:"";
-  $("rateNote").textContent=`현재 환율: 10,000동 = ${settings.rate.toLocaleString("ko-KR")}원 (설정에서 변경)`;
   // cats
   const by={};inB.forEach(it=>by[it.cat]=(by[it.cat]||0)+krwOf(it));
   const max=Math.max(1,...Object.values(by));
