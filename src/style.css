@@ -216,3 +216,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .filt .chips button{flex:none}
 .places .pr{color:var(--c-coral-deep);font-weight:600}
 .tag.local{color:var(--c-coral-deep);background:#FFF1EC}
+.places .n.star{color:var(--c-ink);box-shadow:0 0 0 2px var(--c-coral)}
+.tag.ours{color:#8A5A00;background:#FFF3CC}
+.chips button.ours{border-color:#FFC83D;background:#FFF8E1;color:#8A5A00}
+.chips button.ours.on{background:#FFC83D;color:var(--c-ink);border-color:#FFC83D}
+.iw-ours{display:inline-block;font-size:12px;font-weight:700;color:#8A5A00!important;background:#FFF3CC;border-radius:6px;padding:0 6px;margin-bottom:2px}
