@@ -11,7 +11,7 @@ const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 const KIND = { 공항: "#0b7a86", 숙소: "#ff6b4a", 관광: "#16a37f", 맛집: "#e0a03a" };
 const SPA = { 시내: "#b05cc4", 해변: "#3a6fd8", 깜란: "#d94f8c" };
 const AREA_ORDER = { 시내: 0, 해변: 1, 깜란: 2 };
-const FOOD = { 쌀국수: "#E0A03A", 반미: "#B5651D", "베트남 가정식": "#16A37F", "로컬 명물": "#6E9A2A", 해산물: "#FF7A59", "루프탑·바": "#1F2A44", "카페·브런치": "#8A6E5A" };
+const FOOD = { 쌀국수: "#E0A03A", 반미: "#B5651D", "베트남 가정식": "#16A37F", "나트랑 명물": "#6E9A2A", 해산물: "#FF7A59", "루프탑·바": "#1F2A44", "카페·브런치": "#8A6E5A", "호텔 뷔페": "#5B6B8A" };
 const FOOD_ORDER = Object.keys(FOOD);
 const pinColor = (p) =>
   p.kind === "스파" ? SPA[p.area] || "#b05cc4" : p.kind === "맛집" ? FOOD[p.cat] || "#e0a03a" : KIND[p.kind] || "#8a8f86";
