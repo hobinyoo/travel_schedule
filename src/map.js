@@ -1,4 +1,6 @@
-import { PLACES } from "./data.js";
+import { PLACES as BASE, FOODS } from "./data.js";
+
+const PLACES = [...BASE, ...FOODS];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -9,7 +11,29 @@ const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 const KIND = { 공항: "#0b7a86", 숙소: "#ff6b4a", 관광: "#16a37f", 맛집: "#e0a03a" };
 const SPA = { 시내: "#b05cc4", 해변: "#3a6fd8", 깜란: "#d94f8c" };
 const AREA_ORDER = { 시내: 0, 해변: 1, 깜란: 2 };
-const pinColor = (p) => (p.kind === "스파" ? SPA[p.area] || "#b05cc4" : KIND[p.kind] || "#8a8f86");
+const FOOD = { 쌀국수: "#E0A03A", 반미: "#B5651D", "베트남 가정식": "#16A37F", "나트랑 명물": "#6E9A2A", 해산물: "#FF7A59", "루프탑·바": "#1F2A44", "카페·브런치": "#8A6E5A", "호텔 뷔페": "#5B6B8A" };
+const FOOD_ORDER = Object.keys(FOOD);
+const pinColor = (p) =>
+  p.kind === "스파" ? SPA[p.area] || "#b05cc4" : p.kind === "맛집" ? FOOD[p.cat] || "#e0a03a" : KIND[p.kind] || "#8a8f86";
+const typeOf = (p) => (p.kind === "맛집" ? p.cat : p.kind === "스파" ? "스파" : "");
+const isBase = (p) => !typeOf(p);
+
+// 가격대: 구글 지도의 1인 가격대(동)를 원으로 대략 환산
+const rate = () => {
+  try { return Number(JSON.parse(localStorage.getItem("nhatrang-expenses-v1") || "null")?.settings?.rate) || 540; } catch { return 540; }
+};
+const man = (v) => (v / 10000).toLocaleString("ko-KR");
+const wonShort = (v) => {
+  const w = (v * rate()) / 10000;
+  return w < 10000 ? Math.round(w / 1000).toLocaleString("ko-KR") + "천원" : (Math.round(w / 1000) / 10).toLocaleString("ko-KR") + "만원";
+};
+const priceText = (pr) => {
+  if (!pr) return "";
+  const [a, b] = pr;
+  if (b == null) return `1인 ${man(a)}만동 이상 (약 ${wonShort(a)}~)`;
+  if (!a) return `1인 ~${man(b)}만동 (약 ${wonShort(b)} 이하)`;
+  return `1인 ${man(a)}~${man(b)}만동 (약 ${wonShort(a)}~${wonShort(b)})`;
+};
 
 const VIEWS = {
   city: { north: 12.275, south: 12.215, west: 109.165, east: 109.215 },
@@ -23,7 +47,8 @@ const gLink = (p) =>
     : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || `${p.lat},${p.lng}`);
 
 let view = "city";
-let filt = "";
+let fType = "";
+let fArea = "";
 let map = null;
 let info = null;
 let markers = new Map(); // id -> AdvancedMarkerElement
@@ -45,10 +70,13 @@ function loadGoogleMaps(key) {
 }
 
 const shownPlaces = () => {
-  const shown = PLACES.filter((p) => !filt || p.kind !== "스파" || p.area === filt);
+  const shown = PLACES.filter(
+    (p) => isBase(p) || ((!fType || typeOf(p) === fType) && (!fArea || p.area === fArea)),
+  );
+  const rank = (p) => (isBase(p) ? 0 : p.kind === "스파" ? 1 : 2 + FOOD_ORDER.indexOf(p.cat));
   return shown.sort(
     (a, b) =>
-      (a.kind === "스파") - (b.kind === "스파") ||
+      rank(a) - rank(b) ||
       (AREA_ORDER[a.area] ?? 3) - (AREA_ORDER[b.area] ?? 3) ||
       (a.o || 0) - (b.o || 0),
   );
@@ -56,7 +84,8 @@ const shownPlaces = () => {
 
 const infoHtml = (p) =>
   `<div class="iw"><b>${esc(p.name)}</b>` +
-  (p.rating ? `<div>★ ${esc(p.rating)}</div>` : "") +
+  (p.rating ? `<div>★ ${esc(p.rating)}${p.kind === "맛집" ? " · " + esc(p.cat) : ""}</div>` : "") +
+  (p.price ? `<div>${esc(priceText(p.price))}</div>` : "") +
   (p.note ? `<div>${esc(p.note)}</div>` : "") +
   (p.addr ? `<div>위치: ${esc(p.addr)}</div>` : "") +
   `<a href="${esc(gLink(p))}" target="_blank" rel="noopener">구글 지도에서 열기</a></div>`;
@@ -106,16 +135,18 @@ function drawList(shown) {
         arr
           .map((p) => {
             const k = shown.indexOf(p) + 1;
-            return `<li data-id="${esc(p.id)}"><span class="n" style="background:${pinColor(p)}">${k}</span><span><button type="button" class="go" data-id="${esc(p.id)}"><b>${esc(p.name)}</b></button>${p.rating ? `<span class="tag">★ ${esc(p.rating)}</span>` : ""}${p.note ? `<div class="pm">${esc(p.note)}</div>` : ""}${p.addr ? `<div class="pm">위치: ${esc(p.addr)}</div>` : ""}</span><a href="${esc(gLink(p))}" target="_blank" rel="noopener">구글 지도</a></li>`;
+            return `<li data-id="${esc(p.id)}"><span class="n" style="background:${pinColor(p)}">${k}</span><span><button type="button" class="go" data-id="${esc(p.id)}"><b>${esc(p.name)}</b></button>${p.rating ? `<span class="tag">★ ${esc(p.rating)}</span>` : ""}${p.note ? `<div class="pm">${esc(p.note)}</div>` : ""}${p.kind === "맛집" ? `<div class="pm pr">${p.price ? esc(priceText(p.price)) : "가격대 정보 없음"}</div>` : ""}${p.addr ? `<div class="pm">위치: ${esc(p.addr)}</div>` : ""}</span><a href="${esc(gLink(p))}" target="_blank" rel="noopener">구글 지도</a></li>`;
           })
           .join("")
       : "";
-  const spas = shown.filter((p) => p.kind === "스파");
-  $("places").innerHTML =
-    sec("주요 장소", shown.filter((p) => p.kind !== "스파")) +
-    sec("시내 스파 · 골목, 가격 부담 적음", spas.filter((p) => p.area === "시내")) +
-    sec("해변 스파 · 쩐푸 해변로·리조트", spas.filter((p) => p.area === "해변")) +
-    sec("숙소 근처 스파 · 깜란", spas.filter((p) => p.area === "깜란"));
+  const AREA_LABEL = { 시내: "시내", 해변: "해변", 깜란: "숙소 근처(깜란)" };
+  const groups = [["주요 장소", shown.filter(isBase)]];
+  for (const t of ["스파", ...FOOD_ORDER])
+    for (const a of ["시내", "해변", "깜란"]) {
+      const arr = shown.filter((p) => typeOf(p) === t && p.area === a);
+      if (arr.length) groups.push([`${t} · ${AREA_LABEL[a]}`, arr]);
+    }
+  $("places").innerHTML = groups.map(([t, arr]) => sec(t, arr)).join("");
 }
 
 function draw() {
@@ -142,17 +173,20 @@ export async function initMap() {
     view = b.dataset.c;
     fitView();
   });
-  segInit($("mFilt"), (b) => {
-    filt = b.dataset.v;
-    if (filt === "깜란" && view === "city") {
-      view = "cr";
-      $("mView").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.c === "cr"));
-      fitView();
-    } else if ((filt === "시내" || filt === "해변") && view === "cr") {
-      view = "city";
-      $("mView").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.c === "city"));
-      fitView();
-    }
+  const syncView = (v) => {
+    if (view === v) return;
+    view = v;
+    $("mView").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.c === v));
+    fitView();
+  };
+  segInit($("mType"), (b) => {
+    fType = b.dataset.v;
+    draw();
+  });
+  segInit($("mArea"), (b) => {
+    fArea = b.dataset.v;
+    if (fArea === "깜란") syncView("cr");
+    else if (fArea === "시내" || fArea === "해변") syncView("city");
     draw();
   });
   $("places").addEventListener("click", (e) => {
