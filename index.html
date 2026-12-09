@@ -5,18 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나트랑 여행 경비</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0E9AA7">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div><h1>나트랑 여행 경비</h1><div class="sub">베트남 나트랑 · 함께 쓰는 지출 기록</div></div>
-    <div class="status" id="status">불러오는 중…</div>
-  </header>
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-meta"><span class="pill" id="dday">D-?</span><span class="status" id="status">불러오는 중…</span></div>
+    <p class="eyebrow">VIETNAM · NHA TRANG</p>
+    <h1>나트랑 여행</h1>
+    <p class="cover-sub">2026.12.11 – 12.14 · 3박 4일 · 멜리아 빈펄 깜란</p>
+  </div>
+  <svg class="cover-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C200 0 400 60 600 30 S1000 0 1200 30 V60 H0Z"/></svg>
+</header>
 
-  <div style="display:grid;gap:18px;align-content:start">
-    <section class="card hero" id="hero">
+<nav class="tabs" id="tabs" aria-label="섹션 바로가기">
+  <a href="#s-budget" class="on">경비</a><a href="#s-add">지출 추가</a><a href="#s-list">내역</a><a href="#s-flight">항공편</a><a href="#s-map">지도·스파</a><a href="#s-calc">환율</a>
+</nav>
+
+<main class="wrap">
+  <section class="sec" id="s-budget">
+    <div class="sec-h"><h2>여행 경비</h2><p>예산에서 남은 돈을 바다 높이로 보여 줘요</p></div>
+    <div class="card hero" id="hero">
       <div class="water" id="water"><svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q12.5 0 25 8 T50 8 T75 8 T100 8 T125 8 T150 8 T175 8 T200 8 V16 H0Z" fill="var(--sea)"/></svg></div>
       <button class="budgetbtn" id="setBtn">예산·환율 설정</button>
       <div class="in">
@@ -29,10 +38,16 @@
         <div><span>하루 평균</span><b id="sAvg">₩0</b></div>
         <div><span>남은 돈 (동)</span><b id="sVnd">0₫</b></div>
       </div>
-    </section>
+    </div>
+    <div class="card">
+      <h3>카테고리별 합계</h3>
+      <div id="cats"></div><div class="exsum" id="exsum"></div>
+    </div>
+  </section>
 
-    <section class="card">
-      <h2 id="formTitle">지출 추가</h2>
+  <section class="sec" id="s-add">
+    <div class="sec-h"><h2 id="formTitle">지출 추가</h2><p>동이나 원으로 넣으면 자동으로 환산돼요</p></div>
+    <div class="card">
       <form id="f" autocomplete="off">
         <div class="row">
           <div><label for="fDate">날짜</label><input type="date" id="fDate" required></div>
@@ -49,22 +64,20 @@
         </div>
         <button class="btn" type="submit">추가하기</button>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <section class="card">
-      <h2>환율 계산기</h2>
-      <div class="calc">
-        <div><label for="cV">베트남 동 (₫)</label><input id="cV" inputmode="decimal" placeholder="100,000"></div>
-        <span class="eq">=</span>
-        <div><label for="cK">한국 원 (₩)</label><input id="cK" inputmode="decimal" placeholder="0"></div>
-      </div>
-      <div class="sub" id="rateNote" style="margin-top:8px"></div>
-    </section>
-  </div>
+  <section class="sec" id="s-list">
+    <div class="sec-h"><h2>지출 내역</h2><p>눌러서 고치거나 지울 수 있어요</p></div>
+    <div class="card">
+      <div class="tools"><input id="q" type="search" placeholder="항목·메모 검색" aria-label="검색"><select id="qCat" aria-label="카테고리 필터"></select></div>
+      <div id="list"></div>
+    </div>
+  </section>
 
-  <div style="display:grid;gap:18px;align-content:start">
-    <section class="card">
-      <h2>항공편</h2>
+  <section class="sec" id="s-flight">
+    <div class="sec-h"><h2>항공편</h2><p>비엣젯항공 · 인천 ↔ 깜라인</p></div>
+    <div class="card">
       <div class="fl">
         <div class="leg">
           <div class="lh"><b>가는 편</b><span>12월 11일 (금) · 서울 → 나트랑</span></div>
@@ -84,28 +97,32 @@
         </div>
       </div>
       <div class="warnline">일부 승객은 무료 위탁 수하물이 포함되어 있지 않아요. 모든 시간은 현지 시간 기준이에요.</div>
-    </section>
-    <section class="card">
-      <h2>나트랑 지도</h2>
+    </div>
+  </section>
+
+  <section class="sec" id="s-map">
+    <div class="sec-h"><h2>지도 · 스파</h2><p>숙소, 공항, 시내·해변·깜란 스파 모아 보기</p></div>
+    <div class="card">
       <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div><div class="chips" id="mFilt"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="시내">시내 스파</button><button type="button" data-v="해변">해변 스파</button><button type="button" data-v="깜란">숙소 근처 스파</button></div></div>
       <div class="map" id="map" role="region" aria-label="나트랑 구글 지도"><div class="mapmsg">지도를 불러오는 중…</div></div>
       <ol class="places" id="places"></ol>
       <div class="sub">핀을 누르면 정보가 뜨고, 목록에서 이름을 누르면 지도가 그 장소로 이동해요. "구글 지도"는 구글 지도 앱에서 열려요.</div>
-    </section>
-    <section class="card">
-      <h2>카테고리별 합계</h2>
-      <div id="cats"></div><div class="exsum" id="exsum"></div>
-    </section>
-    <section class="card">
-      <h2>지출 내역</h2>
-      <div class="tools">
-        <input id="q" type="search" placeholder="항목·메모 검색" aria-label="검색">
-        <select id="qCat" aria-label="카테고리 필터"></select>
+    </div>
+  </section>
+
+  <section class="sec" id="s-calc">
+    <div class="sec-h"><h2>환율 계산기</h2><p>동 ↔ 원 바로 계산</p></div>
+    <div class="card">
+      <div class="calc">
+        <div><label for="cV">베트남 동 (₫)</label><input id="cV" inputmode="decimal" placeholder="100,000"></div>
+        <span class="eq">=</span>
+        <div><label for="cK">한국 원 (₩)</label><input id="cK" inputmode="decimal" placeholder="0"></div>
       </div>
-      <div id="list"></div>
-    </section>
-  </div>
-</div>
+      <div class="sub" id="rateNote"></div>
+    </div>
+  </section>
+  <footer class="foot">즐거운 나트랑 여행 되세요</footer>
+</main>
 
 <div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="eTitleH">
   <div class="card">

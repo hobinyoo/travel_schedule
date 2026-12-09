@@ -1,3 +1,4 @@
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./style.css";
 import { CATS, PAYS, DEFAULT_SETTINGS, SEED_ITEMS } from "./data.js";
 import { initMap } from "./map.js";
@@ -47,7 +48,15 @@ $("cV").addEventListener("input",()=>{const v=num($("cV").value);$("cK").value=v
 $("cK").addEventListener("input",()=>{const v=num($("cK").value);$("cV").value=v?Math.round(toVnd(v)).toLocaleString("ko-KR"):""});
 
 // render
+// D-day
+const ddayEl=$("dday");
+const updateDday=()=>{if(!settings.start){ddayEl.hidden=true;return}ddayEl.hidden=false;
+  const t=new Date(today()+"T00:00"),s=new Date(settings.start+"T00:00"),e=new Date((settings.end||settings.start)+"T00:00");
+  const d=Math.round((s-t)/864e5);
+  ddayEl.textContent=d>0?`D-${d}`:t<=e?`여행 ${Math.round((t-s)/864e5)+1}일차`:"여행 끝";};
+
 const render=()=>{
+  updateDday();
   const inB=items.filter(i=>!i.extra);const spent=inB.reduce((s,it)=>s+krwOf(it),0), rem=settings.budget-spent;
   const used=settings.budget?spent/settings.budget:0;
   $("remain").textContent=(rem<0?"-":"")+won(Math.abs(rem));
@@ -60,7 +69,7 @@ const render=()=>{
   $("sAvg").textContent=won(days?spent/days:0);
   $("sVnd").textContent=dong(Math.max(0,toVnd(rem)));
   if(settings.start&&settings.end){const left=Math.round((new Date(settings.end+"T00:00")-new Date(today()+"T00:00"))/864e5)+1;
-    if(left>0&&rem>0)$("sAvg").parentElement.querySelector("span").textContent="하루 쓸 수 있는 돈",$("sAvg").textContent=won(rem/left);
+    if(left>0&&rem>0)$("sAvg").parentElement.querySelector("span").textContent="하루 쓸 돈",$("sAvg").textContent=won(rem/left);
     else $("sAvg").parentElement.querySelector("span").textContent="하루 평균"}
   const exT=items.filter(i=>i.extra).reduce((s,it)=>s+krwOf(it),0);$("exsum").textContent=exT?`예산 외 지출 ${won(exT)}은 위 합계와 남은 예산에 포함하지 않았어요.`:"";
   $("rateNote").textContent=`현재 환율: 10,000동 = ${settings.rate.toLocaleString("ko-KR")}원 (설정에서 변경)`;
@@ -123,6 +132,12 @@ let tt=null,undoFn=null;
 const toast=(t,fn)=>{$("toastT").textContent=t;undoFn=fn;$("undo").style.display=fn?"":"none";$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",5000)};
 $("undo").onclick=()=>{if(undoFn)undoFn();undoFn=null;$("toast").style.display="none"};
 
+
+// 섹션 탭: 스크롤 위치에 맞춰 활성 탭 표시
+const tabLinks=[...document.querySelectorAll("#tabs a")];
+const setTab=id=>tabLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"nearest"})});
+const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach(e=>setTab(e.target.id))},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("main .sec").forEach(s=>io.observe(s));
 
 render();
 setStatus("이 기기에 저장 중");
