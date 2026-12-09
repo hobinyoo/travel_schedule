@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나트랑 여행 경비</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>나트랑 여행 경비</h1><div class="sub">베트남 나트랑 · 함께 쓰는 지출 기록</div></div>
+    <div class="status" id="status">불러오는 중…</div>
+  </header>
+
+  <div style="display:grid;gap:18px;align-content:start">
+    <section class="card hero" id="hero">
+      <div class="water" id="water"><svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q12.5 0 25 8 T50 8 T75 8 T100 8 T125 8 T150 8 T175 8 T200 8 V16 H0Z" fill="var(--sea)"/></svg></div>
+      <button class="budgetbtn" id="setBtn">예산·환율 설정</button>
+      <div class="in">
+        <span class="lbl" id="remLbl">남은 예산</span>
+        <span class="big" id="remain">₩2,400,000</span>
+        <span class="lbl" id="pct">예산 ₩2,400,000 중 0% 사용</span>
+      </div>
+      <div class="stats">
+        <div><span>쓴 돈</span><b id="sSpent">₩0</b></div>
+        <div><span>하루 평균</span><b id="sAvg">₩0</b></div>
+        <div><span>남은 돈 (동)</span><b id="sVnd">0₫</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">지출 추가</h2>
+      <form id="f" autocomplete="off">
+        <div class="row">
+          <div><label for="fDate">날짜</label><input type="date" id="fDate" required></div>
+          <div><label for="fPay">결제수단</label><select id="fPay"></select></div>
+          <div class="full"><label for="fTitle">항목</label><input id="fTitle" placeholder="예: 반쎄오 점심, 빈펄 입장권" required maxlength="60"></div>
+          <div class="full"><label for="fAmt">금액</label>
+            <div class="amt"><input id="fAmt" inputmode="decimal" placeholder="0" required>
+              <div class="seg" id="fCur"><button type="button" data-c="VND" class="on">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
+            <div class="conv" id="fConv"></div></div>
+          <div class="full"><label>카테고리</label><div class="chips" id="fCat"></div></div>
+          <div><label for="fWho">결제한 사람 (선택)</label><input id="fWho" maxlength="20" placeholder="예: 민지"></div>
+          <div><label for="fMemo">메모 (선택)</label><input id="fMemo" maxlength="80"></div>
+          <label class="ck full"><input type="checkbox" id="fEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
+        </div>
+        <button class="btn" type="submit">추가하기</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>환율 계산기</h2>
+      <div class="calc">
+        <div><label for="cV">베트남 동 (₫)</label><input id="cV" inputmode="decimal" placeholder="100,000"></div>
+        <span class="eq">=</span>
+        <div><label for="cK">한국 원 (₩)</label><input id="cK" inputmode="decimal" placeholder="0"></div>
+      </div>
+      <div class="sub" id="rateNote" style="margin-top:8px"></div>
+    </section>
+  </div>
+
+  <div style="display:grid;gap:18px;align-content:start">
+    <section class="card">
+      <h2>항공편</h2>
+      <div class="fl">
+        <div class="leg">
+          <div class="lh"><b>가는 편</b><span>12월 11일 (금) · 서울 → 나트랑</span></div>
+          <div class="tl">
+            <div class="pt"><span class="tm">06:45</span><span><b>ICN</b> 인천국제공항 T1</span></div>
+            <div class="info">비엣젯항공 VJ835 · 일반석 · 에어버스 A321 · 기내식 불포함</div>
+            <div class="pt"><span class="tm">09:55</span><span><b>CXR</b> 깜라인 국제공항 T2</span></div>
+          </div>
+        </div>
+        <div class="leg">
+          <div class="lh"><b>오는 편</b><span>12월 13일 (일) · 나트랑 → 서울</span></div>
+          <div class="tl">
+            <div class="pt"><span class="tm">22:45</span><span><b>CXR</b> 깜라인 국제공항 T2</span></div>
+            <div class="info">비엣젯항공 VJ834 · 일반석 · 에어버스 A321 · 기내식 불포함</div>
+            <div class="pt"><span class="tm">05:35</span><span><b>ICN</b> 인천국제공항 T1<em>12월 14일 (월) 도착</em></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="warnline">일부 승객은 무료 위탁 수하물이 포함되어 있지 않아요. 모든 시간은 현지 시간 기준이에요.</div>
+    </section>
+    <section class="card">
+      <h2>나트랑 지도</h2>
+      <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div><div class="chips" id="mFilt"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="시내">시내 스파</button><button type="button" data-v="해변">해변 스파</button><button type="button" data-v="깜란">숙소 근처 스파</button></div></div>
+      <div class="map" id="map" role="region" aria-label="나트랑 구글 지도"><div class="mapmsg">지도를 불러오는 중…</div></div>
+      <ol class="places" id="places"></ol>
+      <div class="sub">핀을 누르면 정보가 뜨고, 목록에서 이름을 누르면 지도가 그 장소로 이동해요. "구글 지도"는 구글 지도 앱에서 열려요.</div>
+    </section>
+    <section class="card">
+      <h2>카테고리별 합계</h2>
+      <div id="cats"></div><div class="exsum" id="exsum"></div>
+    </section>
+    <section class="card">
+      <h2>지출 내역</h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="항목·메모 검색" aria-label="검색">
+        <select id="qCat" aria-label="카테고리 필터"></select>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+</div>
+
+<div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="eTitleH">
+  <div class="card">
+    <h2 id="eTitleH">지출 수정</h2>
+    <form id="ef" autocomplete="off">
+      <div class="row">
+        <div><label for="eDate">날짜</label><input type="date" id="eDate" required></div>
+        <div><label for="ePay">결제수단</label><select id="ePay"></select></div>
+        <div class="full"><label for="eTitle">항목</label><input id="eTitle" required maxlength="60"></div>
+        <div class="full"><label for="eAmt">금액</label>
+          <div class="amt"><input id="eAmt" inputmode="decimal" required>
+            <div class="seg" id="eCur"><button type="button" data-c="VND">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
+          <div class="conv" id="eConv"></div></div>
+        <div class="full"><label>카테고리</label><div class="chips" id="eCat"></div></div>
+        <div><label for="eWho">결제한 사람</label><input id="eWho" maxlength="20"></div>
+        <div><label for="eMemo">메모</label><input id="eMemo" maxlength="80"></div>
+        <label class="ck full"><input type="checkbox" id="eEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
+      </div>
+      <button class="btn" type="submit">저장</button>
+      <div class="two"><button class="btn ghost" type="button" id="eCancel">닫기</button><button class="btn danger" type="button" id="eDel">삭제</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="setS" role="dialog" aria-modal="true" aria-labelledby="sH">
+  <div class="card">
+    <h2 id="sH">예산·환율 설정</h2>
+    <form id="sf">
+      <div class="row">
+        <div class="full"><label for="sBudget">총 예산 (원)</label><input id="sBudget" inputmode="numeric" required></div>
+        <div class="full"><label for="sRate">환율: 10,000동 = ? 원</label><input id="sRate" inputmode="decimal" required>
+          <div class="sub">환전한 영수증 기준으로 넣어 두면 정확해요. 바꾸면 동으로 입력한 내역도 새 환율로 다시 계산돼요.</div></div>
+        <div><label for="sStart">여행 시작일</label><input type="date" id="sStart"></div>
+        <div><label for="sEnd">여행 종료일</label><input type="date" id="sEnd"></div>
+      </div>
+      <button class="btn" type="submit">저장</button>
+      <div class="two" style="grid-template-columns:1fr"><button class="btn ghost" type="button" id="sCancel">닫기</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastT"></span><button id="undo" type="button">되돌리기</button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
