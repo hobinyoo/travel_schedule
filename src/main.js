@@ -1,6 +1,7 @@
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./style.css";
-import { CATS, PAYS, DEFAULT_SETTINGS, SEED_ITEMS } from "./data.js";
+import { CATS, PAYS } from "./data.js";
+import { SETTINGS, EXPENSES } from "./expenses.js";
 import { initMap } from "./map.js";
 import { SCHEDULE } from "./schedule.js";
 
@@ -13,11 +14,23 @@ const num=s=>{const v=parseFloat(String(s).replace(/[^\d.]/g,""));return isFinit
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const catColor=c=>(CATS.find(x=>x[0]===c)||CATS[CATS.length-1])[1];
 
-let settings={...DEFAULT_SETTINGS}; // rate = KRW per 10,000 VND
-let items=SEED_ITEMS.map(x=>({...x}));
-const LS="nhatrang-expenses-v1";
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({settings,items}))}catch(e){setStatus("이 기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.",true)}};
-try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){settings={...settings,...s.settings};items=Array.isArray(s.items)?s.items:items}}catch(e){}
+// 지출 기준은 레포의 src/expenses.js (모든 기기 동일). 이 기기에서 추가한 것만 localStorage에 따로 둬요.
+const REPO=EXPENSES.map(x=>({...x,repo:true}));
+const BASE=JSON.stringify(SETTINGS);
+let settings={...SETTINGS}; // rate = KRW per 10,000 VND
+let local=[];let items=[];
+const LS="nhatrang-expenses-v1",LS2="nhatrang-local-v2";
+const sync=()=>{items=[...REPO,...local]};
+const saveLocal=()=>{sync();try{localStorage.setItem(LS2,JSON.stringify({base:BASE,settings,local}))}catch(e){setStatus("이 기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.",true)}};
+try{const s=JSON.parse(localStorage.getItem(LS2)||"null");if(s){local=Array.isArray(s.local)?s.local.filter(x=>!REPO.some(r=>r.id===x.id)):[];
+  // 레포 설정이 바뀌었으면 이 기기에서 바꾼 예산·환율은 버리고 레포 값을 따라가요
+  if(s.base===BASE&&s.settings)settings={...settings,...s.settings}}
+}catch(e){}
+// 예전 버전(기기 전체 저장)에서 이 기기에만 추가했던 지출은 옮겨 와요
+try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o&&Array.isArray(o.items)){
+  o.items.filter(x=>x&&x.id&&!REPO.some(r=>r.id===x.id)&&!local.some(l=>l.id===x.id)).forEach(x=>local.push(x));
+  localStorage.setItem(LS2,JSON.stringify({base:BASE,settings,local}));localStorage.removeItem(LS)}}catch(e){}
+sync();
 
 const krwOf=it=>it.cur==="VND"?it.amt*settings.rate/10000:it.amt;
 const toKrw=v=>v*settings.rate/10000, toVnd=k=>k*10000/settings.rate;
@@ -97,14 +110,14 @@ const render=()=>{
   $("list").innerHTML=Object.keys(groups).map(d=>{const dt=new Date(d+"T00:00");const tot=groups[d].filter(i=>!i.extra).reduce((s,it)=>s+krwOf(it),0);
     return `<div class="day"><b>${dt.getMonth()+1}월 ${dt.getDate()}일 (${wk[dt.getDay()]})</b><span>${won(tot)}</span></div>`+
     groups[d].map(it=>`<button class="it${it.extra?" ex":""}" data-id="${esc(it.id)}"><span class="dot" style="background:${catColor(it.cat)}">${esc(String(it.cat).slice(0,1))}</span>
-      <span><div class="t">${esc(it.title)}${it.extra?'<span class="tag">예산 외</span>':""}</div><div class="m">${esc(it.cat)} · ${esc(it.pay)}${it.who?" · "+esc(it.who):""}${it.memo?" · "+esc(it.memo):""}</div></span>
+      <span><div class="t">${esc(it.title)}${it.extra?'<span class="tag">예산 외</span>':""}${it.repo?"":'<span class="tag local">이 기기에만</span>'}</div><div class="m">${esc(it.cat)} · ${esc(it.pay)}${it.who?" · "+esc(it.who):""}${it.memo?" · "+esc(it.memo):""}</div></span>
       <span class="a">${won(krwOf(it))}${it.cur==="VND"?`<small>${dong(it.amt)}</small>`:""}</span></button>`).join("")}).join("");
 };
 $("q").addEventListener("input",render);$("qCat").addEventListener("change",render);
 
 // persistence
-const putItem=it=>{const i=items.findIndex(x=>x.id===it.id);if(i>=0)items[i]=it;else items.push(it);saveLocal();render()};
-const delItem=id=>{items=items.filter(x=>x.id!==id);saveLocal();render()};
+const putItem=it=>{if(it.repo)return;const i=local.findIndex(x=>x.id===it.id);if(i>=0)local[i]=it;else local.push(it);saveLocal();render()};
+const delItem=id=>{local=local.filter(x=>x.id!==id);saveLocal();render()};
 const putSettings=()=>{saveLocal();render()};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
@@ -120,7 +133,8 @@ $("f").addEventListener("submit",e=>{e.preventDefault();
 // edit
 let cur=null;
 const open=id=>{$(id).classList.add("open")};const close=id=>$(id).classList.remove("open");
-$("list").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;const it=items.find(x=>x.id===b.dataset.id);if(!it)return;cur=it;
+$("list").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;const it=items.find(x=>x.id===b.dataset.id);if(!it)return;
+  if(it.repo){toast("공용 기록이라 여기서는 고칠 수 없어요. 채팅으로 말씀해 주세요.");return}cur=it;
   $("eDate").value=it.date;$("ePay").value=it.pay;$("eTitle").value=it.title;$("eAmt").value=it.amt.toLocaleString("ko-KR");setSeg($("eCur"),it.cur);setChip($("eCat"),it.cat);
   $("eWho").value=it.who||"";$("eMemo").value=it.memo||"";$("eEx").checked=!!it.extra;showConv($("eAmt"),$("eCur"),$("eConv"));open("edit");$("eTitle").focus()});
 $("ef").addEventListener("submit",e=>{e.preventDefault();if(!cur)return;const amt=num($("eAmt").value);if(!amt)return;

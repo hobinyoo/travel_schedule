@@ -215,3 +215,4 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .filt .chips::-webkit-scrollbar{display:none}
 .filt .chips button{flex:none}
 .places .pr{color:var(--c-coral-deep);font-weight:600}
+.tag.local{color:var(--c-coral-deep);background:#FFF1EC}

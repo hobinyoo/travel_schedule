@@ -1,0 +1,19 @@
+// ───────── 공용 지출 기록 ─────────
+// 모든 기기에서 똑같이 보이는 기준 데이터예요. 채팅으로 지출을 알려 주면 여기에 추가해서 배포해요.
+// 필드: id(고유), date(YYYY-MM-DD), title, cat(카테고리), pay(결제수단), cur("VND"|"KRW"), amt(숫자),
+//       who(결제한 사람), memo, extra(true면 예산 외 지출, 예산에서 빼지 않음), ts(정렬용 시각)
+// 카테고리: 식비, 카페·간식, 숙소, 교통, 관광·액티비티, 마사지·스파, 쇼핑, 항공, 기타
+// 결제수단: 현금(동), 트래블카드, 신용카드, 현금(원), 기타
+
+// rate = 10,000동당 원
+export const SETTINGS = { budget: 2400000, rate: 540, start: "2026-12-11", end: "2026-12-14" };
+
+export const EXPENSES = [
+  { id: "home-airport-1211", date: "2026-12-11", title: "집 ↔ 공항 왕복 이동 (예약)", cat: "교통", pay: "기타", cur: "KRW", amt: 200000,
+    who: "호빈네·동완네·문현네", memo: "왕복 분담: 호빈네 8만 · 동완네 8만 · 문현네 4만", extra: true, ts: 1796616700000 },
+  { id: "cxr-hotel-1211", date: "2026-12-11", title: "공항 → 숙소 이동", cat: "교통", pay: "현금(원)", cur: "KRW", amt: 25000,
+    who: "", memo: "", extra: false, ts: 1796774400000 },
+  { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
+    who: "", memo: "", extra: false, ts: 1796774401000 },
+];
+

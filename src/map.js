@@ -1,4 +1,5 @@
 import { PLACES as BASE, FOODS } from "./data.js";
+import { SETTINGS } from "./expenses.js";
 
 const PLACES = [...BASE, ...FOODS];
 
@@ -20,7 +21,7 @@ const isBase = (p) => !typeOf(p);
 
 // 가격대: 구글 지도의 1인 가격대(동)를 원으로 대략 환산
 const rate = () => {
-  try { return Number(JSON.parse(localStorage.getItem("nhatrang-expenses-v1") || "null")?.settings?.rate) || 540; } catch { return 540; }
+  try { return Number(JSON.parse(localStorage.getItem("nhatrang-local-v2") || "null")?.settings?.rate) || SETTINGS.rate; } catch { return SETTINGS.rate; }
 };
 const man = (v) => (v / 10000).toLocaleString("ko-KR");
 const wonShort = (v) => {
