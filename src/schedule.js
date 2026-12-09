@@ -1,4 +1,4 @@
-// 일자별 일정. kind: move(이동) | flight(비행) | stay(숙소) | plan(계획)
+// 일자별 일정. kind: move(이동) | flight(비행) | stay(숙소) | golf(골프) | plan(계획)
 // expense: 지출 내역 id와 연결하면 금액이 같이 보여요.
 export const SCHEDULE = [
   {
@@ -14,8 +14,11 @@ export const SCHEDULE = [
   },
   {
     date: "2026-12-12",
-    title: "자유 일정",
-    items: [{ time: "", kind: "plan", title: "아직 정한 일정 없음", note: "정해지면 추가해 주세요" }],
+    title: "골프 · 자유 일정",
+    items: [
+      { time: "06:00", kind: "golf", title: "골프 (~13:00쯤)", note: "동완 · 지우 · 정음 · 끝나는 시간은 대략" },
+      { time: "", kind: "plan", title: "나머지 일정 미정", note: "정해지면 추가해 주세요" },
+    ],
   },
   {
     date: "2026-12-13",

@@ -57,7 +57,7 @@ const updateDday=()=>{if(!settings.start){ddayEl.hidden=true;return}ddayEl.hidde
   ddayEl.textContent=d>0?`D-${d}`:t<=e?`여행 ${Math.round((t-s)/864e5)+1}일차`:"여행 끝";};
 
 // 일정
-const KIND_ICON={move:"🚐",flight:"✈️",stay:"🏨",plan:"📝"};
+const KIND_ICON={move:"🚐",flight:"✈️",stay:"🏨",golf:"⛳",plan:"📝"};
 const renderPlan=()=>{const wk="일월화수목금토",td=today();
   $("plan").innerHTML=SCHEDULE.map((d,i)=>{const dt=new Date(d.date+"T00:00");
     return `<article class="card day-card${d.date===td?" today":""}"><header class="dh"><span class="dn">DAY ${i+1}</span><b>${dt.getMonth()+1}.${dt.getDate()} (${wk[dt.getDay()]})</b><span class="dt">${esc(d.title)}</span>${d.date===td?'<span class="tag">오늘</span>':""}</header>

@@ -201,6 +201,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .sch .si{position:relative;z-index:1;width:30px;height:30px;margin-left:6px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--c-sand-soft);border:2px solid var(--c-surface)}
 .sch .k-flight .si{background:var(--c-sea-soft)}
 .sch .k-stay .si{background:#FFE9E1}
+.sch .k-golf .si{background:#E6F4E4}
 .sch .sb{padding:4px 0 0 6px}
 .sch .sb b{display:block;font-weight:600;font-size:15px}
 .sch .sb small{display:block;color:var(--c-mute);font-size:13px}
