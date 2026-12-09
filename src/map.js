@@ -1,5 +1,6 @@
 import { PLACES as BASE, FOODS } from "./data.js";
 import { SETTINGS } from "./expenses.js";
+import { MarkerClusterer, SuperClusterAlgorithm } from "@googlemaps/markerclusterer";
 
 const PLACES = [...BASE, ...FOODS];
 
@@ -53,7 +54,6 @@ let fArea = "";
 let map = null;
 let info = null;
 let markers = new Map(); // id -> AdvancedMarkerElement
-let PinElement = null;
 let AdvancedMarkerElement = null;
 
 // 구글 공식 동적 로더(부트스트랩) 방식: 필요한 라이브러리만 importLibrary로 불러와요.
@@ -107,25 +107,56 @@ function openPlace(p, pan) {
   document.querySelectorAll("#places li").forEach((li) => li.classList.toggle("sel", li.dataset.id === p.id));
 }
 
+const BASE_ICON = { 공항: "✈", 숙소: "🏨", 관광: "🏖" };
+function markerEl(p, n) {
+  const el = document.createElement("div");
+  if (isBase(p)) {
+    el.className = "mk mk-base";
+    el.style.background = pinColor(p);
+    el.textContent = BASE_ICON[p.kind] || n;
+  } else {
+    el.className = "mk" + (p.ours ? " mk-ours" : "");
+    if (!p.ours) el.style.background = pinColor(p);
+    el.textContent = n;
+  }
+  return el;
+}
+
+let clusterer = null;
 function drawMarkers(shown) {
   if (!map) return;
   const ids = new Set(shown.map((p) => p.id));
-  for (const [id, m] of markers) m.map = ids.has(id) ? map : null;
+  const clustered = [];
+  for (const [id, m] of markers) if (!ids.has(id)) m.map = null;
   shown.forEach((p, i) => {
     let m = markers.get(p.id);
-    const pin = new PinElement(
-      p.ours
-        ? { background: "#FFC83D", borderColor: "#E85F3D", glyphColor: "#1F2A44", glyphText: "★" + (i + 1), scale: 1.3 }
-        : { background: pinColor(p), borderColor: "#ffffff", glyphColor: "#ffffff", glyphText: String(i + 1), scale: p.kind === "숙소" ? 1.25 : 1 },
-    );
     if (!m) {
-      m = new AdvancedMarkerElement({ map, position: { lat: p.lat, lng: p.lng }, title: p.name, gmpClickable: true });
+      m = new AdvancedMarkerElement({ position: { lat: p.lat, lng: p.lng }, title: p.name, gmpClickable: true });
       m.addListener("gmp-click", () => openPlace(p, false));
       markers.set(p.id, m);
     }
-    m.content = pin.element ?? pin;
-    m.zIndex = p.kind === "숙소" ? 1000 : p.ours ? 500 - i : 100 - i;
+    m.content = markerEl(p, i + 1);
+    m.zIndex = p.kind === "숙소" ? 1000 : isBase(p) ? 900 : p.ours ? 500 - i : 100 - i;
+    if (isBase(p)) m.map = map;
+    else clustered.push(m);
   });
+  // 줌 아웃하면 가까운 핀끼리 묶어서 숫자로 보여 줘요
+  if (!clusterer) {
+    clusterer = new MarkerClusterer({
+      map,
+      algorithm: new SuperClusterAlgorithm({ radius: 48, maxZoom: 15 }),
+      renderer: {
+        render: ({ count, position }) => {
+          const el = document.createElement("div");
+          el.className = "mk-cl";
+          el.textContent = count;
+          return new AdvancedMarkerElement({ position, content: el, zIndex: 800 + count });
+        },
+      },
+    });
+  }
+  clusterer.clearMarkers(true);
+  clusterer.addMarkers(clustered);
 }
 
 function drawList(shown) {
@@ -213,7 +244,7 @@ export async function initMap() {
   try {
     await loadGoogleMaps(API_KEY);
     const { Map: GMap, InfoWindow } = await google.maps.importLibrary("maps");
-    ({ AdvancedMarkerElement, PinElement } = await google.maps.importLibrary("marker"));
+    ({ AdvancedMarkerElement } = await google.maps.importLibrary("marker"));
     box.innerHTML = "";
     map = new GMap(box, {
       mapId: MAP_ID,
