@@ -74,7 +74,8 @@ const shownPlaces = () => {
   const shown = PLACES.filter(
     (p) => isBase(p) || ((!fType || (fType === "ours" ? p.ours : typeOf(p) === fType)) && (!fArea || p.area === fArea)),
   );
-  const rank = (p) => (isBase(p) ? 0 : p.ours ? 1 : p.kind === "스파" ? 2 : 3 + FOOD_ORDER.indexOf(p.cat));
+  const TYPES = ["스파", ...FOOD_ORDER];
+  const rank = (p) => (isBase(p) ? 0 : p.ours ? 1 + (TYPES.indexOf(typeOf(p)) + 1) / 100 : p.kind === "스파" ? 2 : 3 + FOOD_ORDER.indexOf(p.cat));
   return shown.sort(
     (a, b) =>
       rank(a) - rank(b) ||
@@ -129,6 +130,7 @@ function drawMarkers(shown) {
   const clustered = [];
   for (const [id, m] of markers) if (!ids.has(id)) m.map = null;
   shown.forEach((p, i) => {
+    if (p.lat == null) return; // 좌표를 아직 못 찾은 곳은 목록에만
     let m = markers.get(p.id);
     if (!m) {
       m = new AdvancedMarkerElement({ position: { lat: p.lat, lng: p.lng }, title: p.name, gmpClickable: true });
@@ -166,12 +168,16 @@ function drawList(shown) {
         arr
           .map((p) => {
             const k = shown.indexOf(p) + 1;
-            return `<li data-id="${esc(p.id)}"><span class="n${p.ours ? " star" : ""}" style="background:${p.ours ? "#FFC83D" : pinColor(p)}">${k}</span><span><button type="button" class="go" data-id="${esc(p.id)}"><b>${esc(p.name)}</b></button>${p.ours ? `<span class="tag ours">우리 리스트 · ${esc(typeOf(p))} · ${esc({ 시내: "시내", 해변: "해변", 깜란: "숙소 근처" }[p.area] || "")}</span>` : ""}${p.rating ? `<span class="tag">★ ${esc(p.rating)}</span>` : ""}${p.note ? `<div class="pm">${esc(p.note)}</div>` : ""}${p.kind === "맛집" ? `<div class="pm pr">${p.price ? esc(priceText(p.price)) : "가격대 정보 없음"}</div>` : ""}${p.addr ? `<div class="pm">위치: ${esc(p.addr)}</div>` : ""}</span><a href="${esc(gLink(p))}" target="_blank" rel="noopener">구글 지도</a></li>`;
+            return `<li data-id="${esc(p.id)}"><span class="n${p.ours ? " star" : ""}" style="background:${p.ours ? "#FFC83D" : pinColor(p)}">${k}</span><span><button type="button" class="go" data-id="${esc(p.id)}"><b>${esc(p.name)}</b></button>${p.ours ? `<span class="tag ours">우리 리스트 · ${esc({ 시내: "시내", 해변: "해변", 깜란: "숙소 근처" }[p.area] || "")}</span>` : ""}${p.rating ? `<span class="tag">★ ${esc(p.rating)}</span>` : ""}${p.note ? `<div class="pm">${esc(p.note)}</div>` : ""}${p.kind === "맛집" ? `<div class="pm pr">${p.price ? esc(priceText(p.price)) : "가격대 정보 없음"}</div>` : ""}${p.addr ? `<div class="pm">위치: ${esc(p.addr)}</div>` : ""}${p.lat == null ? `<div class="pm">지도 핀 없음 (구글 지도 링크로 보기)</div>` : ""}</span><a href="${esc(gLink(p))}" target="_blank" rel="noopener">구글 지도</a></li>`;
           })
           .join("")
       : "";
   const AREA_LABEL = { 시내: "시내", 해변: "해변", 깜란: "숙소 근처(깜란)" };
-  const groups = [["주요 장소", shown.filter(isBase)], ["⭐ 우리 리스트", shown.filter((p) => p.ours)]];
+  const groups = [["주요 장소", shown.filter(isBase)]];
+  for (const t of ["스파", ...FOOD_ORDER]) {
+    const arr = shown.filter((p) => p.ours && typeOf(p) === t);
+    if (arr.length) groups.push([`⭐ 우리 리스트 · ${t === "스파" ? "마사지·스파" : t}`, arr]);
+  }
   for (const t of ["스파", ...FOOD_ORDER])
     for (const a of ["시내", "해변", "깜란"]) {
       const arr = shown.filter((p) => !p.ours && typeOf(p) === t && p.area === a);
