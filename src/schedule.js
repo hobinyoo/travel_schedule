@@ -17,6 +17,7 @@ export const SCHEDULE = [
     title: "골프 · 자유 일정",
     items: [
       { time: "06:00", kind: "golf", title: "골프 (~13:00쯤)", note: "동완 · 지우 · 정음 · 끝나는 시간은 대략" },
+      { time: "17:00", kind: "plan", title: "저녁 · 목 식당 (예약)", note: "시내 74-76 Hồng Bàng, 해산물" },
       { time: "", kind: "plan", title: "나머지 일정 미정", note: "정해지면 추가해 주세요" },
     ],
   },
