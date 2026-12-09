@@ -207,3 +207,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .sch .sb small{display:block;color:var(--c-mute);font-size:13px}
 .sch .sb .sx{color:var(--c-coral-deep);font-weight:600}
 .sch .k-plan .sb b{color:var(--c-mute);font-weight:500}
+
+/* 지도 필터 */
+.filt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px}
+.fl-l{font-size:13px;font-weight:700;color:var(--c-ink-2);padding-top:9px}
+.filt .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filt .chips::-webkit-scrollbar{display:none}
+.filt .chips button{flex:none}
+.places .pr{color:var(--c-coral-deep);font-weight:600}

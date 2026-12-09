@@ -19,7 +19,7 @@
 </header>
 
 <nav class="tabs" id="tabs" aria-label="섹션 바로가기">
-  <a href="#s-budget" class="on">경비</a><a href="#s-plan">일정</a><a href="#s-add">지출 추가</a><a href="#s-calc">환율</a><a href="#s-list">내역</a><a href="#s-map">지도·스파</a><a href="#s-flight">항공편</a>
+  <a href="#s-budget" class="on">경비</a><a href="#s-plan">일정</a><a href="#s-add">지출 추가</a><a href="#s-calc">환율</a><a href="#s-list">내역</a><a href="#s-map">지도·맛집</a><a href="#s-flight">항공편</a>
 </nav>
 
 <main class="wrap">
@@ -92,9 +92,11 @@
   </section>
 
   <section class="sec" id="s-map">
-    <div class="sec-h"><h2>지도 · 스파</h2><p>숙소, 공항, 시내·해변·깜란 스파 모아 보기</p></div>
+    <div class="sec-h"><h2>지도 · 맛집 · 스파</h2><p>쌀국수, 반미, 가정식, 해산물, 스파까지 종류와 지역으로 골라 보기</p></div>
     <div class="card">
-      <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div><div class="chips" id="mFilt"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="시내">시내 스파</button><button type="button" data-v="해변">해변 스파</button><button type="button" data-v="깜란">숙소 근처 스파</button></div></div>
+      <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div></div>
+      <div class="filt"><span class="fl-l">종류</span><div class="chips" id="mType"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="스파">스파</button><button type="button" data-v="쌀국수">쌀국수</button><button type="button" data-v="반미">반미</button><button type="button" data-v="베트남 가정식">베트남 가정식</button><button type="button" data-v="로컬 명물">로컬 명물</button><button type="button" data-v="해산물">해산물</button><button type="button" data-v="루프탑·바">루프탑·바</button><button type="button" data-v="카페·브런치">카페·브런치</button></div></div>
+      <div class="filt"><span class="fl-l">지역</span><div class="chips" id="mArea"><button type="button" data-v="" class="on">모든 지역</button><button type="button" data-v="시내">시내</button><button type="button" data-v="해변">해변</button><button type="button" data-v="깜란">숙소 근처</button></div></div>
       <div class="map" id="map" role="region" aria-label="나트랑 구글 지도"><div class="mapmsg">지도를 불러오는 중…</div></div>
       <ol class="places" id="places"></ol>
       <div class="sub">핀을 누르면 정보가 뜨고, 목록에서 이름을 누르면 지도가 그 장소로 이동해요. "구글 지도"는 구글 지도 앱에서 열려요.</div>
