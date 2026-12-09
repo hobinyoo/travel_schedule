@@ -143,7 +143,11 @@ $("undo").onclick=()=>{if(undoFn)undoFn();undoFn=null;$("toast").style.display="
 
 // 섹션 탭: 스크롤 위치에 맞춰 활성 탭 표시
 const tabLinks=[...document.querySelectorAll("#tabs a")];
-const setTab=id=>tabLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest",inline:"nearest"})});
+// scrollIntoView는 iOS에서 진행 중인 관성 스크롤을 끊어서, 탭 줄만 가로로 옮겨요.
+const tabsEl=$("tabs");let curTab="";
+const setTab=id=>{if(id===curTab)return;curTab=id;
+  tabLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);
+    if(on){const left=a.offsetLeft-(tabsEl.clientWidth-a.offsetWidth)/2;tabsEl.scrollTo({left:Math.max(0,left),behavior:"smooth"})}})};
 const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach(e=>setTab(e.target.id))},{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll("main .sec").forEach(s=>io.observe(s));
 
