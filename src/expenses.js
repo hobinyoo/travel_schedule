@@ -11,8 +11,8 @@ export const SETTINGS = { budget: 2400000, rate: 540, start: "2026-12-11", end: 
 export const EXPENSES = [
   { id: "home-airport-1211", date: "2026-12-11", title: "집 ↔ 공항 왕복 이동 (예약)", cat: "교통", pay: "기타", cur: "KRW", amt: 200000,
     who: "호빈네·동완네·문현네", memo: "왕복 분담: 호빈네 8만 · 동완네 8만 · 문현네 4만", extra: true, ts: 1796616700000 },
-  { id: "cxr-hotel-1211", date: "2026-12-11", title: "공항 → 숙소 이동", cat: "교통", pay: "현금(원)", cur: "KRW", amt: 25000,
-    who: "", memo: "", extra: false, ts: 1796774400000 },
+  { id: "rent-1211", date: "2026-12-11", title: "공항 렌트 픽업 4시간 (예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 7500000,
+    who: "", memo: "11:30 깜라인 공항 픽업", extra: false, ts: 1796774400000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
