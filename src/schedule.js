@@ -10,6 +10,8 @@ export const SCHEDULE = [
       { time: "11:00", kind: "flight", title: "깜라인 공항(CXR T2) 도착", note: "현지 시간 기준" },
       { time: "11:30", kind: "move", title: "공항 렌트 픽업 · 4시간 (예약)", note: "깜라인 공항 도착 후 차량 픽업", expense: "rent-1211" },
       { time: "점심", kind: "plan", title: "점심 · 안토이", note: "시내 03 Ngô Đức Kế, 쌀국수·반쎄오 (숙소에서 차로 약 43분)" },
+      { time: "14:00", kind: "plan", title: "레바 스파 · 바디 마사지 90분 (7명 예약)", note: "시내 39A Mê Linh · 마맵 예약번호 26349", expense: "leva-1211" },
+      { time: "15:30", kind: "move", title: "시내 → 호텔 이동", note: "차로 약 43분" },
       { time: "", kind: "stay", title: "멜리아 빈펄 깜란 체크인", note: "깜란 바이자이(롱비치)" },
     ],
   },
