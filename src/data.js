@@ -24,7 +24,7 @@ export const PLACES = [
   { id: "spa-lounge", name: "라운지 스파", kind: "스파", area: "시내", o: 3, lat: 12.2413642, lng: 109.1916403, rating: "4.9 (7,829)", note: "12월 전원 30%, 오전 9~12시 40% 할인", addr: "73 Võ Trứ", url: gm("2247458360487805024") },
   { id: "spa-mandarin", name: "만다린 스파", kind: "스파", area: "시내", o: 4, lat: 12.2421608, lng: 109.1932956, rating: "4.8 (1,350)", note: "족욕, 짐보관·샤워·사우나, 사전예약 20% 할인", addr: "1A Nguyễn Thiện Thuật", url: gm("11197563841264986337") },
   { id: "spa-orchid", name: "오키드 스파", kind: "스파", area: "시내", o: 5, lat: 12.2434728, lng: 109.1938118, rating: "4.6 (1,343)", note: "여행자거리 로컬 스파, 저렴한 편", addr: "160 Hoàng Hoa Thám", url: gm("10457112980385220862") },
-  { id: "spa-sen", name: "센 스파", kind: "스파", area: "시내", o: 6, lat: 12.2683508, lng: 109.1871341, rating: "4.9 (5,041)", note: "시내 외곽, 북서쪽 3km 정원형 대형 스파", addr: "241 Ngô Đến", url: gm("11908128842071734977") },
+  { id: "spa-sen", ours: true, name: "센 스파", kind: "스파", area: "시내", o: 6, lat: 12.2683508, lng: 109.1871341, rating: "4.9 (5,041)", note: "시내 외곽, 북서쪽 3km 정원형 대형 스파", addr: "241 Ngô Đến", url: gm("11908128842071734977") },
   { id: "spa-leva", ours: true, name: "레바 스파 (Leva Spa)", kind: "스파", area: "시내", o: 7, lat: 12.239863, lng: 109.187919, rating: "4.9 (1,855)", note: "마사지·사우나, 북마크해 둔 곳", addr: "39A Mê Linh", url: gm("2090233841526607265") },
 
   // 해변 스파
