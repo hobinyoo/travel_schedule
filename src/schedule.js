@@ -8,6 +8,7 @@ export const SCHEDULE = [
       { time: "03:30", kind: "move", title: "집 → 인천공항 밴 (예약)", note: "왕복 밴 예약, 세 가족 분담 · 항공편 변경으로 03:30 출발", expense: "home-airport-1211" },
       { time: "07:50", kind: "flight", title: "인천(ICN T1) 출발", note: "비엣젯항공 VJ835 · 기내식 불포함 (06:45에서 변경)" },
       { time: "11:00", kind: "flight", title: "깜라인 공항(CXR T2) 도착", note: "현지 시간 기준" },
+      { time: "11:30", kind: "move", title: "렌트 픽업 (예약)", note: "깜라인 공항 도착 후 차량 픽업" },
       { time: "", kind: "move", title: "공항 → 숙소 이동", note: "약 12km", expense: "cxr-hotel-1211" },
       { time: "점심", kind: "plan", title: "점심 · 안토이", note: "시내 03 Ngô Đức Kế, 쌀국수·반쎄오 (숙소에서 차로 약 43분)" },
       { time: "", kind: "stay", title: "멜리아 빈펄 깜란 체크인", note: "깜란 바이자이(롱비치)" },
