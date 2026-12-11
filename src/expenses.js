@@ -11,8 +11,8 @@ export const SETTINGS = { budget: 2400000, rate: 540, start: "2026-12-11", end: 
 export const EXPENSES = [
   { id: "home-airport-1211", date: "2026-12-11", title: "집 ↔ 공항 왕복 이동 (예약)", cat: "교통", pay: "기타", cur: "KRW", amt: 200000,
     who: "호빈네·동완네·문현네", memo: "왕복 분담: 호빈네 8만 · 동완네 8만 · 문현네 4만", extra: true, ts: 1796616700000 },
-  { id: "rent-1211", date: "2026-12-11", title: "공항 렌트 픽업 4시간 (예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 1000000,
-    who: "", memo: "11:30 깜라인 공항 픽업", extra: false, ts: 1796774400000 },
+  { id: "rent-1211", date: "2026-12-11", title: "공항 렌트 픽업 4시간 (예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2200000,
+    who: "", memo: "11:30 깜라인 공항 픽업 · 기사 팁 200,000동 포함 총액", extra: false, ts: 1796774400000 },
   { id: "sen-dep-1211", date: "2026-12-11", title: "센 스파 예약 보증금", cat: "마사지·스파", pay: "기타", cur: "KRW", amt: 83232,
     who: "", memo: "예약 시 먼저 결제", extra: false, ts: 1796774400400 },
   { id: "sen-1211", date: "2026-12-11", title: "센 스파 마사지 × 7명 (현장 결제)", cat: "마사지·스파", pay: "현금(동)", cur: "VND", amt: 3360000,
