@@ -21,6 +21,8 @@ export const EXPENSES = [
     who: "", memo: "", extra: false, ts: 1796774400600 },
   { id: "sen-tip-1211", date: "2026-12-11", title: "센 스파 마사지 팁", cat: "마사지·스파", pay: "현금(동)", cur: "VND", amt: 700000,
     who: "", memo: "", extra: false, ts: 1796774400700 },
+  { id: "massage-extra-1211", date: "2026-12-11", title: "마사지 추가 지출", cat: "마사지·스파", pay: "현금(동)", cur: "VND", amt: 3360000,
+    who: "", memo: "", extra: false, ts: 1796774400800 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
