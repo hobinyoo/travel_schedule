@@ -45,6 +45,8 @@ export const EXPENSES = [
     who: "", memo: "토스 카드 결제", extra: false, ts: 1796860802300 },
   { id: "taxi-1212", date: "2026-12-12", title: "택시", cat: "교통", pay: "현금(동)", cur: "VND", amt: 650000,
     who: "", memo: "", extra: false, ts: 1796860803000 },
+  { id: "mok-1212", date: "2026-12-12", title: "저녁 · 목 식당", cat: "식비", pay: "현금(동)", cur: "VND", amt: 3640000,
+    who: "", memo: "Mộc Quán · 영수증 2장 중 최종 3,640,000동 (앞 출력본은 3,625,000동)", extra: false, ts: 1796860804000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
