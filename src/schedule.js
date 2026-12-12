@@ -21,7 +21,7 @@ export const SCHEDULE = [
     items: [
       { time: "06:00", kind: "golf", title: "골프 (~13:00쯤)", note: "동완 · 지우 · 정음 · 끝나는 시간은 대략" },
       { time: "오후", kind: "plan", title: "담 시장 구경", note: "기념품·건어물·과일, 목 식당까지 차로 약 5분" },
-      { time: "17:00", kind: "plan", title: "저녁 · 목 식당 (예약)", note: "시내 74-76 Hồng Bàng, 해산물" },
+      { time: "17:00", kind: "plan", title: "저녁 · 목 식당 (예약)", note: "시내 74-76 Hồng Bàng, 해산물", expense: "mok-1212" },
       { time: "저녁", kind: "plan", title: "바 · 셋 중 하나", note: "세일링 클럽 / 스카이라이트 / 파라다이스 클럽, 모두 해변로(쩐푸)" },
     ],
   },
