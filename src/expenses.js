@@ -31,8 +31,8 @@ export const EXPENSES = [
     who: "", memo: "몽억 해산물", extra: false, ts: 1796774401200 },
   { id: "extra-food-1212", date: "2026-12-12", title: "따로 먹은 것 (경비 외)", cat: "식비", pay: "현금(동)", cur: "VND", amt: 260000,
     who: "", memo: "공용 경비와 별도, 예산에서 빼지 않음", extra: true, ts: 1796860800000 },
-  { id: "coffee-1212", date: "2026-12-12", title: "커피", cat: "카페·간식", pay: "현금(동)", cur: "VND", amt: 90000,
-    who: "", memo: "", extra: false, ts: 1796860801000 },
+  { id: "coffee-1212", date: "2026-12-12", title: "커피 (경비 외)", cat: "카페·간식", pay: "현금(동)", cur: "VND", amt: 90000,
+    who: "", memo: "공용 경비와 별도, 예산에서 빼지 않음", extra: true, ts: 1796860801000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
