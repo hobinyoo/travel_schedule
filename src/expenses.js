@@ -29,6 +29,8 @@ export const EXPENSES = [
     who: "", memo: "소주, 타이거새우 구이·마늘볶음, 가리비 치즈구이, 맛조개 2종, 오징어튀김, 다금바리 찜 1.7kg, 볶음밥, 소고기볶음면, 짜조", extra: false, ts: 1796774401100 },
   { id: "dinner-tip-1211", date: "2026-12-11", title: "저녁 팁", cat: "식비", pay: "현금(동)", cur: "VND", amt: 50000,
     who: "", memo: "몽억 해산물", extra: false, ts: 1796774401200 },
+  { id: "extra-food-1212", date: "2026-12-12", title: "따로 먹은 것 (경비 외)", cat: "식비", pay: "현금(동)", cur: "VND", amt: 260000,
+    who: "", memo: "공용 경비와 별도, 예산에서 빼지 않음", extra: true, ts: 1796860800000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
