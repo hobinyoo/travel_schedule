@@ -58,6 +58,8 @@ export const EXPENSES = [
     who: "", memo: "카드 결제 · 원화 통장에서 출금(약 83,000~85,000원)", extra: false, ts: 1796947200100 },
   { id: "massage-dep-1213", date: "2026-12-13", title: "마사지 예약금", cat: "마사지·스파", pay: "기타", cur: "KRW", amt: 77780,
     who: "", memo: "공용 통장에서 결제", extra: false, ts: 1796947200200 },
+  { id: "coffee-1213", date: "2026-12-13", title: "커피 (개인, 경비 외)", cat: "카페·간식", pay: "기타", cur: "KRW", amt: 23453,
+    who: "", memo: "개인적으로 쓴 것 · 공용 통장에 채워 넣을 예정", extra: true, ts: 1796947200300 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
