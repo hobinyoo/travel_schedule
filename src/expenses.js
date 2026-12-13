@@ -54,6 +54,8 @@ export const EXPENSES = [
     who: "", memo: "약 60만동", extra: false, ts: 1796860806000 },
   { id: "smoothie-1213", date: "2026-12-13", title: "맥주 · 망고 스무디", cat: "카페·간식", pay: "기타", cur: "KRW", amt: 11000,
     who: "", memo: "카드 결제", extra: false, ts: 1796947200000 },
+  { id: "card-1213", date: "2026-12-13", title: "룸서비스", cat: "식비", pay: "기타", cur: "VND", amt: 1635000,
+    who: "", memo: "카드 결제 · 원화 통장에서 출금(약 83,000~85,000원)", extra: false, ts: 1796947200100 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
