@@ -8,6 +8,7 @@
 // rate = 10,000동당 원
 // 공용 통장 시작 잔액 = budget(2,400,000원). 2026-12-11 ATM에서 20,000,000동을 1,025,362원에 인출(1만동≈513원).
 // 2026-12-12 현금 840,000원을 16,200,000동으로 환전(1만동≈519원). 통장과 무관한 현금.
+// 2026-12-13 공용 통장에 600,000원 추가 충전. 충전 후 잔액 약 770,000원(사용자 확인).
 export const SETTINGS = { budget: 2400000, rate: 540, start: "2026-12-11", end: "2026-12-14" };
 
 export const EXPENSES = [
@@ -51,6 +52,8 @@ export const EXPENSES = [
     who: "", memo: "결제수단 확인 필요", extra: false, ts: 1796860805000 },
   { id: "taxi2-1212", date: "2026-12-12", title: "택시 (클럽 이동)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 600000,
     who: "", memo: "약 60만동", extra: false, ts: 1796860806000 },
+  { id: "smoothie-1213", date: "2026-12-13", title: "맥주 · 망고 스무디", cat: "카페·간식", pay: "기타", cur: "KRW", amt: 11000,
+    who: "", memo: "카드 결제", extra: false, ts: 1796947200000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
