@@ -227,11 +227,28 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .mk-ours::after{content:"★";position:absolute;top:-8px;right:-7px;font-size:11px;line-height:1;color:var(--c-coral);text-shadow:0 0 2px #fff,0 0 2px #fff}
 .mk-cl{width:32px;height:32px;border-radius:16px;display:grid;place-items:center;background:var(--c-ink);color:#fff;font:700 13px/1 var(--f-body);border:3px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(31,42,68,.35)}
 
-.settle h4{font-size:14px;margin:16px 0 6px;color:var(--c-mute)}
+.settle h3{margin-bottom:4px}
 .settle-note{margin:0;color:var(--c-mute);font-size:12.5px;line-height:1.5}
-.settle-rows{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.xfer{display:grid;gap:8px;margin:14px 0 16px}
+.xf{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:var(--c-bg,#f4f6f8)}
+.xf .who{font-weight:600;font-size:15px}
+.xf .who i{font-style:normal;color:var(--sea,#1aa0c8);margin:0 4px}
+.xf b{font-size:17px;font-weight:800}
+.fam{border-top:1px solid rgba(0,0,0,.07);padding:12px 0}
+.fam-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.fam-h::-webkit-details-marker{display:none}
+details.fam>summary.fam-h::after{content:"›";margin-left:8px;color:var(--c-mute);transition:transform .2s}
+details.fam[open]>summary.fam-h::after{transform:rotate(90deg)}
+.fam-h em{font-style:normal;font-weight:700;font-size:14px;margin-left:auto}
+.fam-h em.in{color:#16a37f}.fam-h em.out{color:#d9534f}
+.fam>.settle-note{margin-top:4px}
+.settle-rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
 .settle-rows li{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4}
 .settle-rows li span{color:var(--c-mute)}
 .settle-rows li b{white-space:nowrap;font-weight:600}
+.settle-rows li.tot{padding-top:6px;border-top:1px dashed rgba(0,0,0,.1)}
+.settle-rows li.tot+li.tot{border-top:0;padding-top:0}
 .settle-rows li.tot span{color:inherit;font-weight:700}
 .settle-rows li.tot b{font-weight:800}
+.settle-rows li.in b{color:#16a37f}
+details.fam .settle-note{margin-top:10px}

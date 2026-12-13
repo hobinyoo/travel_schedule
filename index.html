@@ -44,46 +44,58 @@
       <div id="cats"></div><div class="exsum" id="exsum"></div>
     </div>
     <div class="card settle">
-      <h3>정산 (총무: 호빈네)</h3>
-      <p class="settle-note">동완네 = 지우네, 문현네 = 정음네 · 동 → 원은 1만동 ≈ 519원 · $1 ≈ 1,328원</p>
-      <h4>정산용 남은 공금</h4>
-      <ul class="settle-rows">
-        <li><span>통장 잔액 (12/13 확인)</span><b>138,730원</b></li>
-        <li><span>− 공항 저녁 카드 ($34.90)</span><b>−46,363원</b></li>
-        <li><span>+ 호빈네 개인 쇼핑 채움 (크록스·지비츠·티셔츠 1,850,000동)</span><b>+96,000원</b></li>
-        <li><span>+ 지우네 신발 채움 (500,000동)</span><b>+26,000원</b></li>
-        <li><span>− 지우네 마사지 (공금이 줄 돈)</span><b>−30,000원</b></li>
-        <li><span>− 공항 저녁 달러 $100 (호빈네가 냄)</span><b>−132,845원</b></li>
-        <li class="tot"><span>남은 공금</span><b>51,522원</b></li>
-        <li class="tot"><span>÷ 3 = 한 집당 돌려받을 돈</span><b>17,174원</b></li>
-      </ul>
-      <h4>집별 정산</h4>
-      <ul class="settle-rows">
-        <li class="tot"><span>🏠 호빈네</span><b>받을 돈 447,052원</b></li>
-        <li><span>동완네한테 받기</span><b>224,226원</b></li>
-        <li><span>문현네한테 받기</span><b>222,826원</b></li>
-        <li><span>개인 쇼핑 96,000원은 총무 통장 안에서 처리</span><b></b></li>
-      </ul>
-      <ul class="settle-rows">
-        <li class="tot"><span>🏠 동완네</span><b>보낼 돈 224,226원 · 받을 돈 37,200원</b></li>
-        <li><span>→ 호빈네에게 보내기</span><b>224,226원</b></li>
-        <li><span>&nbsp;&nbsp;충전금</span><b>+200,000원</b></li>
-        <li><span>&nbsp;&nbsp;밴</span><b>+80,000원</b></li>
-        <li><span>&nbsp;&nbsp;지우네 신발 (500,000동)</span><b>+26,000원</b></li>
-        <li><span>&nbsp;&nbsp;마사지</span><b>−30,000원</b></li>
-        <li><span>&nbsp;&nbsp;남은 공금 1/3</span><b>−17,174원</b></li>
-        <li><span>&nbsp;&nbsp;담시장 분담 호빈네 몫 (666,667동)</span><b>−34,600원</b></li>
-        <li><span>← 문현네한테 받기 (담시장 분담 716,667동)</span><b>37,200원</b></li>
-      </ul>
-      <ul class="settle-rows">
-        <li class="tot"><span>🏠 문현네</span><b>보낼 돈 260,026원</b></li>
-        <li><span>→ 호빈네에게 보내기</span><b>222,826원</b></li>
-        <li><span>&nbsp;&nbsp;충전금</span><b>+200,000원</b></li>
-        <li><span>&nbsp;&nbsp;밴</span><b>+40,000원</b></li>
-        <li><span>&nbsp;&nbsp;남은 공금 1/3</span><b>−17,174원</b></li>
-        <li><span>→ 동완네에게 보내기 (담시장 분담 716,667동)</span><b>37,200원</b></li>
-      </ul>
-      <p class="settle-note">담시장 쇼핑 분담: 동완네가 낸 1,800,000동 − 100,000동 = 1,700,000동 ÷ 3 = 566,667동씩. 호빈네 +100,000동 = 666,667동, 문현네 +150,000동 = 716,667동.</p>
+      <h3>정산</h3>
+      <p class="settle-note">총무 호빈네 · 동완네 = 지우네 · 문현네 = 정음네</p>
+
+      <div class="xfer">
+        <div class="xf"><span class="who">동완네 <i>→</i> 호빈네</span><b>224,226원</b></div>
+        <div class="xf"><span class="who">문현네 <i>→</i> 호빈네</span><b>222,826원</b></div>
+        <div class="xf"><span class="who">문현네 <i>→</i> 동완네</span><b>37,200원</b></div>
+      </div>
+
+      <div class="fam">
+        <div class="fam-h"><span>🏠 호빈네</span><em class="in">받을 돈 447,052원</em></div>
+        <p class="settle-note">보낼 돈 없음 · 개인 쇼핑 96,000원은 총무 통장 안에서 처리</p>
+      </div>
+
+      <details class="fam">
+        <summary class="fam-h"><span>🏠 동완네</span><em class="out">보낼 돈 224,226원</em></summary>
+        <ul class="settle-rows">
+          <li><span>충전금</span><b>+200,000원</b></li>
+          <li><span>밴</span><b>+80,000원</b></li>
+          <li><span>지우네 신발 (500,000동)</span><b>+26,000원</b></li>
+          <li><span>마사지</span><b>−30,000원</b></li>
+          <li><span>남은 공금 1/3</span><b>−17,174원</b></li>
+          <li><span>담시장 분담 호빈네 몫 (666,667동)</span><b>−34,600원</b></li>
+          <li class="tot"><span>→ 호빈네</span><b>224,226원</b></li>
+          <li class="tot in"><span>← 문현네한테 받기</span><b>37,200원</b></li>
+        </ul>
+      </details>
+
+      <details class="fam">
+        <summary class="fam-h"><span>🏠 문현네</span><em class="out">보낼 돈 260,026원</em></summary>
+        <ul class="settle-rows">
+          <li><span>충전금</span><b>+200,000원</b></li>
+          <li><span>밴</span><b>+40,000원</b></li>
+          <li><span>남은 공금 1/3</span><b>−17,174원</b></li>
+          <li class="tot"><span>→ 호빈네</span><b>222,826원</b></li>
+          <li class="tot"><span>→ 동완네 (담시장 분담 716,667동)</span><b>37,200원</b></li>
+        </ul>
+      </details>
+
+      <details class="fam">
+        <summary class="fam-h"><span>💰 남은 공금</span><em>한 집당 17,174원</em></summary>
+        <ul class="settle-rows">
+          <li><span>통장 잔액 (12/13)</span><b>138,730원</b></li>
+          <li><span>공항 저녁 카드 ($34.90)</span><b>−46,363원</b></li>
+          <li><span>호빈네 개인 쇼핑 채움</span><b>+96,000원</b></li>
+          <li><span>지우네 신발 채움</span><b>+26,000원</b></li>
+          <li><span>지우네 마사지</span><b>−30,000원</b></li>
+          <li><span>공항 저녁 $100 (호빈네가 냄)</span><b>−132,845원</b></li>
+          <li class="tot"><span>남은 공금 ÷ 3</span><b>51,522원 → 17,174원</b></li>
+        </ul>
+        <p class="settle-note">담시장 분담: 동완네가 낸 1,800,000동 − 100,000동 = 1,700,000동 ÷ 3 = 566,667동씩. 호빈네 +100,000동, 문현네 +150,000동.<br>환율: 1만동 ≈ 519원 · $1 ≈ 1,328원</p>
+      </details>
     </div>
   </section>
 
