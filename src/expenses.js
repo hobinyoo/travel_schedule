@@ -71,6 +71,12 @@ export const EXPENSES = [
     who: "동주", memo: "동주가 낸 60만동 · 룸서비스 나머지 60만동과 합쳐 120만동을 통장에서 60,000원 이체로 정산 완료", extra: false, ts: 1796947200400 },
   { id: "minibar-1213", date: "2026-12-13", title: "객실 미니바 (라면 등)", cat: "카페·간식", pay: "기타", cur: "VND", amt: 280000,
     who: "", memo: "카드 결제(통장에서 출금, 약 15,000원)", extra: false, ts: 1796947200500 },
+  { id: "market-1213", date: "2026-12-13", title: "담 시장 쇼핑 (개인, 경비 외)", cat: "쇼핑", pay: "현금(동)", cur: "VND", amt: 1850000,
+    who: "", memo: "크록스 750,000 + 지비츠 250,000 + 티셔츠 850,000 · 공용 현금으로 냄 → 통장에 약 96,000원 채워 넣기", extra: true, ts: 1796947200600 },
+  { id: "massage-1213", date: "2026-12-13", title: "마사지 + 차 기사 팁 (동주가 대신 냄)", cat: "마사지·스파", pay: "기타", cur: "KRW", amt: 170000,
+    who: "", memo: "동주에게 빌려서 내고 통장에서 170,000원 이체로 정산 · 기사 팁 200,000동 포함", extra: false, ts: 1796947200700 },
+  { id: "massage-tip-1213", date: "2026-12-13", title: "마사지사 팁", cat: "마사지·스파", pay: "현금(동)", cur: "VND", amt: 700000,
+    who: "", memo: "", extra: false, ts: 1796947200800 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
