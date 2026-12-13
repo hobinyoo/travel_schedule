@@ -69,6 +69,8 @@ export const EXPENSES = [
     who: "", memo: "개인적으로 쓴 것 · 공용 통장에 채워 넣을 예정", extra: true, ts: 1796947200300 },
   { id: "dongju-1213", date: "2026-12-13", title: "동주가 대신 낸 것", cat: "기타", pay: "기타", cur: "VND", amt: 600000,
     who: "동주", memo: "동주가 낸 60만동 · 룸서비스 나머지 60만동과 합쳐 120만동을 통장에서 60,000원 이체로 정산 완료", extra: false, ts: 1796947200400 },
+  { id: "minibar-1213", date: "2026-12-13", title: "객실 미니바 (라면 등)", cat: "카페·간식", pay: "기타", cur: "VND", amt: 280000,
+    who: "", memo: "결제 방법 확인 중", extra: false, ts: 1796947200500 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
