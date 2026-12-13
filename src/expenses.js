@@ -49,6 +49,8 @@ export const EXPENSES = [
     who: "", memo: "Mộc Quán · 영수증 2장 중 최종 3,640,000동 (앞 출력본은 3,625,000동)", extra: false, ts: 1796860804000 },
   { id: "club-1212", date: "2026-12-12", title: "클럽", cat: "관광·액티비티", pay: "기타", cur: "VND", amt: 15000000,
     who: "", memo: "결제수단 확인 필요", extra: false, ts: 1796860805000 },
+  { id: "taxi2-1212", date: "2026-12-12", title: "택시 (클럽 이동)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 600000,
+    who: "", memo: "약 60만동", extra: false, ts: 1796860806000 },
   { id: "rent-1213", date: "2026-12-13", title: "렌트 (3일차, 예약)", cat: "교통", pay: "현금(동)", cur: "VND", amt: 2500000,
     who: "", memo: "", extra: false, ts: 1796774401000 },
 ];
