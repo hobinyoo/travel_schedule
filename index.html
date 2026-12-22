@@ -3,216 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>나트랑 여행 경비</title>
+<meta name="robots" content="noindex">
+<title>오키나와 · 대만 크루즈</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0E9AA7">
+<meta name="theme-color" content="#14305C">
 </head>
-<body>
+<body class="cruise">
 <header class="cover">
   <div class="cover-in">
-    <div class="cover-meta"><span class="pill" id="dday">D-?</span><span class="status" id="status">불러오는 중…</span></div>
-    <p class="eyebrow">VIETNAM · NHA TRANG</p>
-    <h1>나트랑 여행</h1>
-    <p class="cover-sub">2026.12.11 – 12.14 · 3박 4일 · 멜리아 빈펄 깜란</p>
+    <div class="cover-meta"><span class="pill" id="dday">D-?</span><button type="button" class="bigbtn" id="bigBtn" aria-pressed="false">글씨 크게</button></div>
+    <h1>오키나와 · 대만 크루즈</h1>
+    <p class="cover-sub">2027.1.1 (금) – 1.7 (목) · 6박 7일 · MSC 벨리시마</p>
+    <svg class="route" id="route" viewBox="0 0 360 172" role="img" aria-label="항로: 나하에서 이시가키, 지룽, 미야코지마를 거쳐 나하로 돌아와요">
+      <path class="r-line" d="M318 36 Q282 130 156 134"/>
+      <path class="r-line" d="M156 134 Q88 142 40 94"/>
+      <path class="r-line" d="M40 94 Q130 84 208 104"/>
+      <path class="r-line" d="M208 104 Q250 52 318 36"/>
+      <g class="r-port"><circle cx="318" cy="36" r="6"/><text x="348" y="-6" text-anchor="end">나하</text><text class="r-t" x="348" y="10" text-anchor="end">1/3 출항 · 1/7 도착</text></g>
+      <g class="r-port"><circle cx="156" cy="134" r="6"/><text x="156" y="156" text-anchor="middle">이시가키</text><text class="r-t" x="156" y="170" text-anchor="middle">1/4 09–19시</text></g>
+      <g class="r-port"><circle cx="40" cy="94" r="6"/><text x="40" y="60" text-anchor="middle">지룽</text><text class="r-t" x="40" y="76" text-anchor="middle">1/5 07–18시</text></g>
+      <g class="r-port"><circle cx="208" cy="104" r="6"/><text x="222" y="66" text-anchor="end">미야코지마</text><text class="r-t" x="222" y="82" text-anchor="end">1/6 08–18시</text></g>
+      <path id="voyage" d="M318 36 Q282 130 156 134 Q88 142 40 94 Q130 84 208 104 Q250 52 318 36" fill="none"/>
+      <g class="ship" aria-hidden="true">
+        <animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.05;0.25;0.3;0.47;0.54;0.72;0.77;0.96;1" keyPoints="0;0;0.3206;0.3206;0.5226;0.5226;0.791;0.791;1;1"><mpath href="#voyage"/></animateMotion>
+        <g><animateTransform attributeName="transform" type="scale" dur="26s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5;.98" values="-1 1;1 1;-1 1"/>
+          <g class="bob">
+            <path d="M-13 -4h22v-4h-3v-4h-13v4h-6z" fill="#fff"/>
+            <path d="M-5 -12h4v-5h-4z" fill="#FF7A59"/>
+            <path d="M-10 -6h16M-6 -10h9" stroke="#2468B4" stroke-width="1.4" stroke-dasharray="1.6 1.6"/>
+            <path d="M-17 -4h35l-6 8h-26z" fill="#0B1D3A" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+          </g></g>
+      </g>
+    </svg>
   </div>
-  <svg class="cover-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C200 0 400 60 600 30 S1000 0 1200 30 V60 H0Z"/></svg>
+  <svg class="cover-wave back" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C100 6 200 6 300 30 S500 54 600 30 S800 6 900 30 S1100 54 1200 30 V60 H0Z"/></svg>
+  <svg class="cover-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C100 6 200 6 300 30 S500 54 600 30 S800 6 900 30 S1100 54 1200 30 V60 H0Z"/></svg>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="섹션 바로가기">
-  <a href="#s-budget" class="on">경비</a><a href="#s-plan">일정</a><a href="#s-list">내역</a><a href="#s-map">지도·맛집</a><a href="#s-flight">항공편</a><a href="#s-add">지출 추가</a>
+  <a href="#s-todo" class="on">할 일</a><a href="#s-plan">일정</a><a href="#s-pack">준비물</a><a href="#s-port">기항지</a><a href="#s-ship">배 안</a><a href="#s-food">맛집</a><a href="#s-book">항공·숙소</a>
 </nav>
 
 <main class="wrap">
-  <section class="sec" id="s-budget">
-    <div class="sec-h"><h2>여행 경비</h2><p>예산에서 남은 돈을 바다 높이로 보여 줘요</p></div>
-    <div class="card hero" id="hero">
-      <div class="water" id="water"><svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q12.5 0 25 8 T50 8 T75 8 T100 8 T125 8 T150 8 T175 8 T200 8 V16 H0Z" fill="var(--sea)"/></svg></div>
-      <button class="budgetbtn" id="setBtn">예산·환율 설정</button>
-      <div class="in">
-        <span class="lbl" id="remLbl">남은 예산</span>
-        <span class="big" id="remain">₩3,000,000</span>
-        <span class="lbl" id="pct">예산 ₩3,000,000 중 0% 사용</span>
-      </div>
-      <div class="stats">
-        <div><span>쓴 돈</span><b id="sSpent">₩0</b></div>
-        <div><span>하루 평균</span><b id="sAvg">₩0</b></div>
-        <div><span>남은 돈 (동)</span><b id="sVnd">0₫</b></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>카테고리별 합계</h3>
-      <div id="cats"></div><div class="exsum" id="exsum"></div>
-    </div>
-    <div class="card settle">
-      <h3>정산</h3>
-      <p class="settle-note">총무 호빈네 · 동완네 = 지우네 · 문현네 = 정음네</p>
-
-      <div class="xfer">
-        <div class="xf"><span class="who">동완네 <i>→</i> 호빈네</span><b>224,226원</b></div>
-        <div class="xf"><span class="who">문현네 <i>→</i> 호빈네</span><b>222,826원</b></div>
-        <div class="xf"><span class="who">문현네 <i>→</i> 동완네</span><b>37,200원</b></div>
-      </div>
-
-      <div class="fam">
-        <div class="fam-h"><span>🏠 호빈네</span><em class="in">받을 돈 447,052원</em></div>
-        <p class="settle-note">보낼 돈 없음 · 개인 쇼핑 96,000원은 총무 통장 안에서 처리</p>
-      </div>
-
-      <details class="fam">
-        <summary class="fam-h"><span>🏠 동완네</span><em class="out">보낼 돈 224,226원</em></summary>
-        <ul class="settle-rows">
-          <li><span>충전금</span><b>+200,000원</b></li>
-          <li><span>밴</span><b>+80,000원</b></li>
-          <li><span>지우네 신발 (500,000동)</span><b>+26,000원</b></li>
-          <li><span>마사지</span><b>−30,000원</b></li>
-          <li><span>남은 공금 1/3</span><b>−17,174원</b></li>
-          <li><span>담시장 분담 호빈네 몫 (666,667동)</span><b>−34,600원</b></li>
-          <li class="tot"><span>→ 호빈네</span><b>224,226원</b></li>
-          <li class="tot in"><span>← 문현네한테 받기</span><b>37,200원</b></li>
-        </ul>
-      </details>
-
-      <details class="fam">
-        <summary class="fam-h"><span>🏠 문현네</span><em class="out">보낼 돈 260,026원</em></summary>
-        <ul class="settle-rows">
-          <li><span>충전금</span><b>+200,000원</b></li>
-          <li><span>밴</span><b>+40,000원</b></li>
-          <li><span>남은 공금 1/3</span><b>−17,174원</b></li>
-          <li class="tot"><span>→ 호빈네</span><b>222,826원</b></li>
-          <li class="tot"><span>→ 동완네 (담시장 분담 716,667동)</span><b>37,200원</b></li>
-        </ul>
-      </details>
-
-      <details class="fam">
-        <summary class="fam-h"><span>💰 남은 공금</span><em>한 집당 17,174원</em></summary>
-        <ul class="settle-rows">
-          <li><span>통장 잔액 (12/13)</span><b>138,730원</b></li>
-          <li><span>공항 저녁 카드 ($34.90)</span><b>−46,363원</b></li>
-          <li><span>호빈네 개인 쇼핑 채움</span><b>+96,000원</b></li>
-          <li><span>지우네 신발 채움</span><b>+26,000원</b></li>
-          <li><span>지우네 마사지</span><b>−30,000원</b></li>
-          <li><span>공항 저녁 $100 (호빈네가 냄)</span><b>−132,845원</b></li>
-          <li class="tot"><span>남은 공금 ÷ 3</span><b>51,522원 → 17,174원</b></li>
-        </ul>
-        <p class="settle-note">담시장 분담: 동완네가 낸 1,800,000동 − 100,000동 = 1,700,000동 ÷ 3 = 566,667동씩. 호빈네 +100,000동, 문현네 +150,000동.<br>환율: 1만동 ≈ 519원 · $1 ≈ 1,328원</p>
-      </details>
-    </div>
+  <section class="sec" id="s-todo">
+    <div class="sec-h"><h2>출발 전 할 일</h2><p id="todoCount"></p></div>
+    <div class="card"><ul class="checks" id="todo"></ul></div>
   </section>
 
   <section class="sec" id="s-plan">
-    <div class="sec-h"><h2>일정</h2><p>12월 11일 금요일 ~ 14일 월요일</p></div>
-    <div class="days" id="plan"></div>
+    <div class="sec-h"><h2>일정</h2><p>모두 현지 시간이에요. 대만은 일본보다 1시간 느려요</p></div>
+    <div class="daypick" id="dayPick" role="group" aria-label="날짜 고르기"></div>
+    <div id="day" aria-live="polite"></div>
   </section>
 
-  <section class="sec" id="s-list">
-    <div class="sec-h"><h2>지출 내역</h2><p>눌러서 고치거나 지울 수 있어요</p></div>
-    <div class="card">
-      <div class="tools"><input id="q" type="search" placeholder="항목·메모 검색" aria-label="검색"><select id="qCat" aria-label="카테고리 필터"></select></div>
-      <div id="list"></div>
+  <section class="sec" id="s-pack">
+    <div class="sec-h"><h2>준비물</h2><p id="packCount"></p></div>
+    <div class="card" id="pack"></div>
+    <form class="card addpack" id="packForm" autocomplete="off">
+      <label for="packNew">직접 추가</label>
+      <div class="amt"><input id="packNew" maxlength="40" placeholder="예: 선크림, 보조배터리" required><button class="btn" type="submit">추가</button></div>
+      <p class="sub">체크와 추가한 물건은 이 기기에만 저장돼요.</p>
+    </form>
+    <div class="card ban">
+      <h3>배에 못 가져가는 것</h3>
+      <ul id="ban"></ul>
+      <p class="sub">불법·규제 약물은 압수되고, 승선이 거부될 수 있어요. (MSC 수하물 안내)</p>
     </div>
   </section>
 
-  <section class="sec" id="s-map">
-    <div class="sec-h"><h2>지도 · 맛집 · 스파</h2><p>쌀국수, 반미, 가정식, 해산물, 스파까지 종류와 지역으로 골라 보기</p></div>
-    <div class="card">
-      <div class="tools"><div class="seg" id="mView"><button type="button" data-c="city" class="on">시내 확대</button><button type="button" data-c="cr">숙소 주변</button><button type="button" data-c="all">전체</button></div></div>
-      <div class="filt"><span class="fl-l">종류</span><div class="chips" id="mType"><button type="button" data-v="" class="on">전체</button><button type="button" data-v="ours" class="ours">⭐ 우리 리스트</button><button type="button" data-v="스파">스파</button><button type="button" data-v="쌀국수">쌀국수</button><button type="button" data-v="반미">반미</button><button type="button" data-v="베트남 가정식">베트남 가정식</button><button type="button" data-v="나트랑 명물">나트랑 명물</button><button type="button" data-v="해산물">해산물</button><button type="button" data-v="한식">한식</button><button type="button" data-v="과일·간식">과일·간식</button><button type="button" data-v="루프탑·바">루프탑·바</button><button type="button" data-v="카페·브런치">카페·브런치</button><button type="button" data-v="호텔 뷔페">호텔 뷔페</button></div></div>
-      <div class="filt"><span class="fl-l">지역</span><div class="chips" id="mArea"><button type="button" data-v="" class="on">모든 지역</button><button type="button" data-v="시내">시내</button><button type="button" data-v="해변">해변</button><button type="button" data-v="깜란">숙소 근처</button></div></div>
-      <div class="map" id="map" role="region" aria-label="나트랑 구글 지도"><div class="mapmsg">지도를 불러오는 중…</div></div>
-      <ol class="places" id="places"></ol>
-      <div class="sub">핀을 누르면 정보가 뜨고, 목록에서 이름을 누르면 지도가 그 장소로 이동해요. "구글 지도"는 구글 지도 앱에서 열려요.</div>
-    </div>
+  <section class="sec" id="s-port">
+    <div class="sec-h"><h2>기항지</h2><p>셔틀로 나가 걸어서 둘러보고, 여유 있게 배로 돌아와요</p></div>
+    <div id="ports" class="days"></div>
   </section>
 
-  <section class="sec" id="s-flight">
-    <div class="sec-h"><h2>항공편</h2><p>비엣젯항공 · 인천 ↔ 깜라인</p></div>
+  <section class="sec" id="s-ship">
+    <div class="sec-h"><h2>배 안에서</h2><p>인터넷과 음료 무제한 패키지가 포함돼 있어요</p></div>
+    <div id="ship" class="days"></div>
+  </section>
+
+  <section class="sec" id="s-food">
+    <div class="sec-h"><h2>맛집</h2><p>이름을 누르면 구글 지도가 열려요</p></div>
+    <div class="card" id="food"></div>
+  </section>
+
+  <section class="sec" id="s-book">
+    <div class="sec-h"><h2>항공 · 숙소 · 렌터카</h2><p>예약번호와 객실번호는 공개 페이지라 뺐어요. 노션에서 확인해 주세요</p></div>
     <div class="card">
       <div class="fl">
         <div class="leg">
-          <div class="lh"><b>가는 편</b><span>12월 11일 (금) · 서울 → 나트랑</span></div>
+          <div class="lh"><b>가는 편</b><span>1월 1일 (금) · 이스타항공 ZE633</span></div>
           <div class="tl">
-            <div class="pt"><span class="tm">07:50</span><span><b>ICN</b> 인천국제공항 T1</span></div>
-            <div class="info">비엣젯항공 VJ835 · 일반석 · 에어버스 A321 · 기내식 불포함</div>
-            <div class="pt"><span class="tm">11:00</span><span><b>CXR</b> 깜라인 국제공항 T2</span></div>
+            <div class="pt"><span class="tm">15:10</span><span><b>ICN</b> 인천국제공항 T1</span></div>
+            <div class="info">보잉 737-800 · 일반석 · 수하물 15kg</div>
+            <div class="pt"><span class="tm">17:35</span><span><b>OKA</b> 나하공항 국제선</span></div>
           </div>
         </div>
         <div class="leg">
-          <div class="lh"><b>오는 편</b><span>12월 13일 (일) · 나트랑 → 서울</span></div>
+          <div class="lh"><b>오는 편</b><span>1월 7일 (목) · 이스타항공 ZE632</span></div>
           <div class="tl">
-            <div class="pt"><span class="tm">22:45</span><span><b>CXR</b> 깜라인 국제공항 T2</span></div>
-            <div class="info">비엣젯항공 VJ834 · 일반석 · 에어버스 A321 · 기내식 불포함</div>
-            <div class="pt"><span class="tm">05:35</span><span><b>ICN</b> 인천국제공항 T1<em>12월 14일 (월) 도착</em></span></div>
+            <div class="pt"><span class="tm">15:00</span><span><b>OKA</b> 나하공항 국제선</span></div>
+            <div class="info">보잉 737-800 · 일반석 · 수하물 15kg</div>
+            <div class="pt"><span class="tm">17:50</span><span><b>ICN</b> 인천국제공항 T1</span></div>
           </div>
         </div>
       </div>
-      <div class="warnline">일부 승객은 무료 위탁 수하물이 포함되어 있지 않아요. 모든 시간은 현지 시간 기준이에요.</div>
     </div>
+    <div class="card"><dl class="facts" id="book"></dl></div>
   </section>
-  <section class="sec" id="s-add">
-    <div class="sec-h"><h2 id="formTitle">지출 추가</h2><p>여기서 넣은 지출은 이 기기에만 저장돼요. 다 같이 보려면 채팅으로 알려 주세요</p></div>
-    <div class="card">
-      <form id="f" autocomplete="off">
-        <div class="row">
-          <div><label for="fDate">날짜</label><input type="date" id="fDate" required></div>
-          <div><label for="fPay">결제수단</label><select id="fPay"></select></div>
-          <div class="full"><label for="fTitle">항목</label><input id="fTitle" placeholder="예: 반쎄오 점심, 빈펄 입장권" required maxlength="60"></div>
-          <div class="full"><label for="fAmt">금액</label>
-            <div class="amt"><input id="fAmt" inputmode="decimal" placeholder="0" required>
-              <div class="seg" id="fCur"><button type="button" data-c="VND" class="on">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
-            <div class="conv" id="fConv"></div></div>
-          <div class="full"><label>카테고리</label><div class="chips" id="fCat"></div></div>
-          <div><label for="fWho">결제한 사람 (선택)</label><input id="fWho" maxlength="20" placeholder="예: 민지"></div>
-          <div><label for="fMemo">메모 (선택)</label><input id="fMemo" maxlength="80"></div>
-          <label class="ck full"><input type="checkbox" id="fEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
-        </div>
-        <button class="btn" type="submit">추가하기</button>
-      </form>
-    </div>
-  </section>
-  <footer class="foot">즐거운 나트랑 여행 되세요</footer>
+  <footer class="foot">즐거운 크루즈 여행 되세요<br><a href="/nhatrang/">나트랑 여행 경비 보기</a></footer>
 </main>
-
-<div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="eTitleH">
-  <div class="card">
-    <h2 id="eTitleH">지출 수정</h2>
-    <form id="ef" autocomplete="off">
-      <div class="row">
-        <div><label for="eDate">날짜</label><input type="date" id="eDate" required></div>
-        <div><label for="ePay">결제수단</label><select id="ePay"></select></div>
-        <div class="full"><label for="eTitle">항목</label><input id="eTitle" required maxlength="60"></div>
-        <div class="full"><label for="eAmt">금액</label>
-          <div class="amt"><input id="eAmt" inputmode="decimal" required>
-            <div class="seg" id="eCur"><button type="button" data-c="VND">₫ 동</button><button type="button" data-c="KRW">₩ 원</button></div></div>
-          <div class="conv" id="eConv"></div></div>
-        <div class="full"><label>카테고리</label><div class="chips" id="eCat"></div></div>
-        <div><label for="eWho">결제한 사람</label><input id="eWho" maxlength="20"></div>
-        <div><label for="eMemo">메모</label><input id="eMemo" maxlength="80"></div>
-        <label class="ck full"><input type="checkbox" id="eEx"> 예산 외 지출 (240만원에서 빼지 않고 기록만)</label>
-      </div>
-      <button class="btn" type="submit">저장</button>
-      <div class="two"><button class="btn ghost" type="button" id="eCancel">닫기</button><button class="btn danger" type="button" id="eDel">삭제</button></div>
-    </form>
-  </div>
-</div>
-
-<div class="sheet" id="setS" role="dialog" aria-modal="true" aria-labelledby="sH">
-  <div class="card">
-    <h2 id="sH">예산·환율 설정</h2>
-    <form id="sf">
-      <div class="row">
-        <div class="full"><label for="sBudget">총 예산 (원)</label><input id="sBudget" inputmode="numeric" required></div>
-        <div class="full"><label for="sRate">환율: 10,000동 = ? 원</label><input id="sRate" inputmode="decimal" required>
-          <div class="sub">환전한 영수증 기준으로 넣어 두면 정확해요. 바꾸면 동으로 입력한 내역도 새 환율로 다시 계산돼요.</div></div>
-        <div><label for="sStart">여행 시작일</label><input type="date" id="sStart"></div>
-        <div><label for="sEnd">여행 종료일</label><input type="date" id="sEnd"></div>
-      </div>
-      <button class="btn" type="submit">저장</button>
-      <div class="two" style="grid-template-columns:1fr"><button class="btn ghost" type="button" id="sCancel">닫기</button></div>
-    </form>
-  </div>
-</div>
-
-<div class="toast" id="toast"><span id="toastT"></span><button id="undo" type="button">되돌리기</button></div>
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/cruise/main.js"></script>
 </body>
 </html>

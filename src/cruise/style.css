@@ -1,0 +1,97 @@
+/* 크루즈 페이지: ../style.css 토큰 위에 밤바다 남색만 덮어써요 */
+.cruise{--c-sea:#2468B4;--c-sea-deep:#14305C;--c-sea-soft:#E6EEF8;--c-sand:#DCE5F0;--c-sand-soft:#F1F5FA;--c-line:#DFE6EF;--c-mute:#667085;--c-bg:#F8FAFD}
+.cruise h1{word-break:keep-all;font-size:clamp(32px,8.6vw,52px)}
+.cruise :is(p,small,dd,b,li){word-break:keep-all;overflow-wrap:anywhere}
+.cruise .cover{background:linear-gradient(170deg,#0F2547 0%,#14305C 50%,#2468B4 100%)}
+.cruise .cover-in{padding-bottom:50px}
+.cruise .cover-meta{margin-bottom:28px}
+.route{display:block;width:100%;max-width:520px;margin:22px auto 0;overflow:visible}
+.r-line{fill:none;stroke:#FF9A7F;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round}
+.r-port circle{fill:#fff;stroke:#FF7A59;stroke-width:3}
+.r-port text{fill:#fff;font:700 14px var(--f-body)}
+.r-port .r-t{font-weight:500;font-size:12px;fill:#D3E0F2}
+.foot a{color:var(--c-sea-deep);font-weight:600}
+
+/* 체크리스트 */
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--c-line)}
+.checks li:last-child{border-bottom:0}
+.chk{flex:1 1 0;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start;margin:0;padding:12px 0;cursor:pointer;color:var(--c-ink);font-size:15px;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--c-sea)}
+.chk b{display:block;font-weight:600}
+.chk small{display:block;font-size:13px;color:var(--c-mute);line-height:1.5}
+.chk em{font-style:normal;font-size:13px;font-weight:700;color:var(--c-sea-deep);white-space:nowrap;padding-top:1px}
+.chk:has(input:checked) b{color:var(--c-mute);text-decoration:line-through}
+.checks li>a{flex-basis:100%;margin:-6px 0 12px 36px;font-size:13px;font-weight:700;color:var(--c-sea)}
+.del{border:0;background:none;color:var(--c-danger);font:600 13px var(--f-body);min-height:44px;padding:0 0 0 12px;cursor:pointer}
+#pack h3,#food h3{margin:24px 0 4px}
+#pack h3:first-child,#food h3:first-child{margin-top:0}
+#pack h3 small{margin-left:8px;font:500 13px var(--f-body);letter-spacing:0;color:var(--c-coral-deep)}
+.addpack .btn{width:auto;flex:none;margin:0;padding:0 20px;min-height:48px;font-size:15px;background:var(--c-sea-deep);box-shadow:none}
+.addpack .sub{margin:8px 0 0}
+.ban ul{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.8}
+.ban li::marker{color:var(--c-danger);content:"✕  "}
+.ban .sub{margin:0}
+
+/* 날짜 고르기 */
+.daypick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.daypick button{border:0;border-radius:var(--r-md);background:transparent;color:var(--c-ink);font:700 18px/1.2 var(--f-body);min-height:56px;cursor:pointer}
+.daypick small{display:block;font-size:12px;font-weight:500;color:var(--c-mute)}
+.daypick button[aria-pressed=true]{background:var(--c-sea-deep);color:#fff}
+.daypick button[aria-pressed=true] small{color:#D3E0F2}
+.cruise .sch li{grid-template-columns:54px 40px minmax(0,1fr)}
+.cruise .sch::before{left:74px}
+.cruise .sch .st{white-space:nowrap;font-size:13.5px}
+.cruise .sch .k-warn .sb b{color:var(--c-coral-deep)}
+.more{display:block;margin:8px 0 10px;padding:12px;border-radius:var(--r-md);background:var(--c-sea-soft);color:var(--c-sea-deep);font-weight:700;font-size:14px;text-align:center;text-decoration:none}
+
+/* 기항지 · 목록 */
+.port header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.port h3{font-size:20px;margin:0}
+.port h4{margin:18px 0 0;font-size:14px;color:var(--c-ink-2)}
+.port .back{margin:12px 0 0;padding:12px 14px;border-radius:var(--r-md);background:#FFF1EC;color:#A63A1C;font-size:15px}
+.port .back b{font-size:20px;font-variant-numeric:tabular-nums}
+.port .back span{font-size:13px;margin-left:4px}
+.state{margin:12px 0 4px;font-size:14px;font-weight:700;color:var(--c-sea-deep)}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--c-line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-weight:700;color:var(--c-ink-2)}
+.facts dd{margin:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{padding:9px 0;border-bottom:1px solid var(--c-line)}
+.rows li:last-child{border-bottom:0}
+.rows a,.rows b{font-size:15px;font-weight:600}
+.rows a{color:var(--c-sea);text-underline-offset:3px}
+.rows small{display:block;font-size:13px;color:var(--c-mute)}
+.port>.sub,#food>.sub{margin:12px 0 0}
+
+/* 배와 파도 */
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-1px) rotate(-2.5deg)}to{transform:translateY(1px) rotate(2.5deg)}}
+.cruise .cover-wave{right:auto;width:200%;animation:swell 18s linear infinite}
+.cruise .cover-wave.back{height:48px;opacity:.28;animation-duration:29s;animation-direction:reverse}
+@keyframes swell{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bob,.cruise .cover-wave{animation:none}}
+
+/* 글씨 크게 보기: 본문을 통째로 키우고, 작은 설명 글씨와 흐린 색은 한 번 더 보정 */
+.bigbtn{border:0;border-radius:var(--r-pill);background:#fff;color:var(--c-sea-deep);font:700 15px var(--f-body);min-height:44px;padding:0 18px;cursor:pointer}
+.lg{--tabs-h:64px}
+.lg .cruise{--c-mute:#475063}
+.lg .wrap{zoom:1.2;padding-inline:10px}
+.lg .tabs a{font-size:19px}
+.lg .bigbtn{font-size:18px}
+.lg .cover-sub{font-size:19px}
+.lg .r-port text{font-size:17px}
+.lg .r-port .r-t{font-size:14px}
+.lg .card{padding:16px 14px}
+.lg :is(.chk b,.rows a,.rows b,.sch .sb b,.ban ul){font-size:17px}
+.lg :is(.chk small,.rows small,.sch .sb small,.sub,.sec-h p,.facts div,.state,.info,.lh span,.port .back span,.checks li>a){font-size:15.5px}
+.lg :is(.chk em,.del,#pack h3 small,.daypick small){font-size:14.5px}
+.lg .chk{grid-template-columns:28px minmax(0,1fr)}
+.lg .chk input{width:26px;height:26px}
+.lg .chk em{grid-column:2;grid-row:1;padding:0}
+.lg .chk:has(em)>span{grid-column:2;grid-row:2}
+.lg .chk:has(em) input{grid-row:1/3}
+.lg .chk:has(em){row-gap:0}
+@media(max-width:359px){.lg .wrap{zoom:1.1}}
