@@ -46,8 +46,8 @@
 
 <main class="wrap">
   <section class="sec" id="s-todo">
-    <div class="sec-h"><h2>출발 전 할 일</h2><p id="todoCount"></p></div>
-    <div class="card"><ul class="checks" id="todo"></ul></div>
+    <div class="sec-h"><h2>출발 전 할 일</h2><p>급한 것부터 적었어요</p></div>
+    <div class="card"><ul class="items" id="todo"></ul></div>
   </section>
 
   <section class="sec" id="s-plan">
@@ -57,13 +57,8 @@
   </section>
 
   <section class="sec" id="s-pack">
-    <div class="sec-h"><h2>준비물</h2><p id="packCount"></p></div>
+    <div class="sec-h"><h2>준비물</h2><p>가족 목록과 MSC 수하물 안내를 합쳤어요</p></div>
     <div class="card" id="pack"></div>
-    <form class="card addpack" id="packForm" autocomplete="off">
-      <label for="packNew">직접 추가</label>
-      <div class="amt"><input id="packNew" maxlength="40" placeholder="예: 선크림, 보조배터리" required><button class="btn" type="submit">추가</button></div>
-      <p class="sub">체크와 추가한 물건은 이 기기에만 저장돼요.</p>
-    </form>
     <div class="card ban">
       <h3>배에 못 가져가는 것</h3>
       <ul id="ban"></ul>

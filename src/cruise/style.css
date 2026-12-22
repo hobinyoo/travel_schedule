@@ -12,23 +12,18 @@
 .r-port .r-t{font-weight:500;font-size:12px;fill:#D3E0F2}
 .foot a{color:var(--c-sea-deep);font-weight:600}
 
-/* 체크리스트 */
-.checks{list-style:none;margin:0;padding:0}
-.checks li{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--c-line)}
-.checks li:last-child{border-bottom:0}
-.chk{flex:1 1 0;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start;margin:0;padding:12px 0;cursor:pointer;color:var(--c-ink);font-size:15px;font-weight:400}
-.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--c-sea)}
-.chk b{display:block;font-weight:600}
-.chk small{display:block;font-size:13px;color:var(--c-mute);line-height:1.5}
-.chk em{font-style:normal;font-size:13px;font-weight:700;color:var(--c-sea-deep);white-space:nowrap;padding-top:1px}
-.chk:has(input:checked) b{color:var(--c-mute);text-decoration:line-through}
-.checks li>a{flex-basis:100%;margin:-6px 0 12px 36px;font-size:13px;font-weight:700;color:var(--c-sea)}
-.del{border:0;background:none;color:var(--c-danger);font:600 13px var(--f-body);min-height:44px;padding:0 0 0 12px;cursor:pointer}
+/* 할 일 · 준비물 목록 */
+.items{list-style:none;margin:0;padding:0}
+.items li{padding:10px 0;border-bottom:1px solid var(--c-line)}
+.items li:last-child{border-bottom:0}
+.ci{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ci b{display:block;font-weight:600}
+.ci small{display:block;font-size:13px;color:var(--c-mute);line-height:1.5}
+.ci em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--c-sea-deep);padding-top:1px}
+.items li>a{display:inline-block;padding:4px 0;font-size:13px;font-weight:700;color:var(--c-sea)}
 #pack h3,#food h3{margin:24px 0 4px}
 #pack h3:first-child,#food h3:first-child{margin-top:0}
 #pack h3 small{margin-left:8px;font:500 13px var(--f-body);letter-spacing:0;color:var(--c-coral-deep)}
-.addpack .btn{width:auto;flex:none;margin:0;padding:0 20px;min-height:48px;font-size:15px;background:var(--c-sea-deep);box-shadow:none}
-.addpack .sub{margin:8px 0 0}
 .ban ul{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.8}
 .ban li::marker{color:var(--c-danger);content:"✕  "}
 .ban .sub{margin:0}
@@ -85,13 +80,8 @@
 .lg .r-port text{font-size:17px}
 .lg .r-port .r-t{font-size:14px}
 .lg .card{padding:16px 14px}
-.lg :is(.chk b,.rows a,.rows b,.sch .sb b,.ban ul){font-size:17px}
-.lg :is(.chk small,.rows small,.sch .sb small,.sub,.sec-h p,.facts div,.state,.info,.lh span,.port .back span,.checks li>a){font-size:15.5px}
-.lg :is(.chk em,.del,#pack h3 small,.daypick small){font-size:14.5px}
-.lg .chk{grid-template-columns:28px minmax(0,1fr)}
-.lg .chk input{width:26px;height:26px}
-.lg .chk em{grid-column:2;grid-row:1;padding:0}
-.lg .chk:has(em)>span{grid-column:2;grid-row:2}
-.lg .chk:has(em) input{grid-row:1/3}
-.lg .chk:has(em){row-gap:0}
+.lg :is(.ci b,.rows a,.rows b,.sch .sb b,.ban ul){font-size:17px}
+.lg :is(.ci small,.rows small,.sch .sb small,.sub,.sec-h p,.facts div,.state,.info,.lh span,.port .back span,.items li>a){font-size:15.5px}
+.lg :is(.ci em,#pack h3 small,.daypick small){font-size:14.5px}
+.lg .ci{flex-direction:column-reverse;gap:0}
 @media(max-width:359px){.lg .wrap{zoom:1.1}}

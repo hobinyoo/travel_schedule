@@ -11,15 +11,6 @@ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const daysFrom = (a, b) => Math.round((b - a) / 864e5);
 const WK = "일월화수목금토";
 
-// 체크 상태와 직접 추가한 준비물 (기기별)
-const LS = "okinawa-cruise-v1";
-let state = { done: {}, extra: [] };
-try {
-  const s = JSON.parse(localStorage.getItem(LS) || "null");
-  if (s) state = { done: s.done || {}, extra: Array.isArray(s.extra) ? s.extra : [] };
-} catch { /* 저장값이 깨졌으면 새로 시작 */ }
-const save = () => { try { localStorage.setItem(LS, JSON.stringify(state)); } catch { /* 저장 공간이 없어도 화면은 그대로 동작 */ } };
-
 // 글씨 크게 보기: 이 기기에 기억하고, 주소 뒤에 ?big 을 붙이면 처음부터 크게 열려요 (부모님께 보내는 링크)
 const LS_BIG = "okinawa-cruise-big";
 const setBig = (on) => {
@@ -41,58 +32,18 @@ $("bigBtn").addEventListener("click", () => {
 // 움직임 줄이기를 켠 기기에서는 배를 나하에 세워 둬요
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("route").pauseAnimations?.();
 
+// 예전 버전이 남긴 체크 기록 지우기
+try { localStorage.removeItem("okinawa-cruise-v1"); } catch { /* 없어도 그만 */ }
+
 // D-day
 const left = daysFrom(today, at(TRIP.start));
 $("dday").textContent = left > 0 ? `D-${left}` : today <= at(TRIP.end) ? `여행 ${1 - left}일차` : "여행 끝";
 
-const check = (key, title, { note = "", due = "", link, del } = {}) =>
-  `<li><label class="chk"><input type="checkbox" data-key="${esc(key)}"${state.done[key] ? " checked" : ""}><span><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span>${due ? `<em>${esc(due)}</em>` : ""}</label>${link ? `<a href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])}</a>` : ""}${del ? `<button type="button" class="del" data-del="${esc(del)}" aria-label="${esc(title)} 삭제">삭제</button>` : ""}</li>`;
+const item = (title, { note = "", due = "", link } = {}) =>
+  `<li><div class="ci"><span><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span>${due ? `<em>${esc(due)}</em>` : ""}</div>${link ? `<a href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])}</a>` : ""}</li>`;
 
-const packKeys = () => [...PACK.flatMap((s) => s.items.map(([id]) => "p-" + id)), ...state.extra.map((x) => x.id)];
-const counts = () => {
-  const t = TODOS.filter((x) => !state.done["t-" + x.id]).length;
-  $("todoCount").textContent = t ? `${t}개 남았어요` : "모두 끝냈어요";
-  const keys = packKeys(), n = keys.filter((k) => state.done[k]).length;
-  $("packCount").textContent = `${keys.length}개 중 ${n}개 챙겼어요`;
-};
-
-const drawTodo = () => {
-  $("todo").innerHTML = TODOS.map((t) => check("t-" + t.id, t.title, t)).join("");
-};
-const drawPack = () => {
-  const group = (name, hint, body) => `<h3>${esc(name)}${hint ? `<small>${esc(hint)}</small>` : ""}</h3><ul class="checks">${body}</ul>`;
-  $("pack").innerHTML =
-    PACK.map((s) => group(s.name, s.hint, s.items.map(([id, title, note]) => check("p-" + id, title, { note })).join(""))).join("") +
-    (state.extra.length ? group("직접 추가한 것", "", state.extra.map((x) => check(x.id, x.title, { del: x.id })).join("")) : "");
-};
-
-document.addEventListener("change", (e) => {
-  const k = e.target.dataset?.key;
-  if (!k) return;
-  if (e.target.checked) state.done[k] = true;
-  else delete state.done[k];
-  save();
-  counts();
-});
-$("packForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const title = $("packNew").value.trim();
-  if (!title) return;
-  state.extra.push({ id: "x-" + Date.now().toString(36), title });
-  $("packNew").value = "";
-  save();
-  drawPack();
-  counts();
-});
-$("pack").addEventListener("click", (e) => {
-  const id = e.target.dataset?.del;
-  if (!id) return;
-  state.extra = state.extra.filter((x) => x.id !== id);
-  delete state.done[id];
-  save();
-  drawPack();
-  counts();
-});
+$("todo").innerHTML = TODOS.map((t) => item(t.title, t)).join("");
+$("pack").innerHTML = PACK.map((s) => `<h3>${esc(s.name)}${s.hint ? `<small>${esc(s.hint)}</small>` : ""}</h3><ul class="items">${s.items.map(([title, note]) => item(title, { note })).join("")}</ul>`).join("");
 
 // 일정: 하루씩 보기. 여행 중에는 오늘이 먼저 열려요.
 const ICON = { move: "🚌", flight: "✈️", stay: "🏨", ship: "🛳️", food: "🍽️", see: "📍", warn: "⏰" };
@@ -131,10 +82,7 @@ $("ship").innerHTML = SHIP.map((s) => `<article class="card"><h3>${esc(s.name)}<
 $("food").innerHTML = FOOD.map((s) => `<h3>${esc(s.name)}</h3><ul class="rows">${s.list.map(row).join("")}</ul>`).join("") + `<p class="sub">연초에는 쉬거나 시간이 바뀔 수 있어요. 가기 전에 지도에서 확인해 주세요.</p>`;
 $("book").innerHTML = facts(BOOK);
 
-drawTodo();
-drawPack();
 drawDay();
-counts();
 
 // 섹션 탭: 스크롤 위치에 맞춰 활성 탭 표시 (탭 줄만 가로로 옮겨요)
 const tabs = $("tabs"), links = [...tabs.querySelectorAll("a")];
